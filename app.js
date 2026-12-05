@@ -934,6 +934,7 @@ function cartCheckoutSummary(items){
  ${hasProjectWork?'<p class="nr-cart-weekly-draw-note" style="font-size:.82rem;color:#596777;margin:2px 0 10px">Weekly draws for completed work.</p>':''}
  ${items.some(x=>x.packageAllowanceCredit)?'<p class="nr-cart-quote-note">Fixture credits are confirmed in the final invoice.</p>':''}
  </div>
+ <div style="margin:14px 0;padding:12px;border:1px solid #dfe5ea;border-radius:8px"><a href="/project-payment.html" class="btn outline">Make a Project Payment</a><p class="calc-note">For an agreed invoice or project amount only. This separate Square payment option does not automatically transfer your cart total.</p></div>
  <p id="cart-verified-breakdown" class="calc-note" role="status" hidden></p>
  <p id="cart-tax-status" class="calc-note" role="status" aria-live="polite" hidden>Tax and delivery are estimates.</p>
  <div class="nr-cart-pay-controls" ${!retailCheckoutEligible?'hidden':''} style="margin-top:14px;padding-top:14px;border-top:1px solid #dfe5ea">
@@ -1445,6 +1446,7 @@ function addBeyondRoofNavigation(){
  if(companyFooter&&!companyFooter.querySelector('.btr-footer-link')){
   const a=document.createElement('a');a.href='/beyond-the-roof.html';a.className='btr-footer-link';a.textContent='Beyond the Roof';
   companyFooter.append(a);
+  const paymentLink=document.createElement('a');paymentLink.href='/project-payment.html';paymentLink.className='btr-footer-link';paymentLink.textContent='Make a Project Payment';companyFooter.append(paymentLink);
  }
  if(!document.getElementById('btr-nav-style')){
   const style=document.createElement('style');style.id='btr-nav-style';
