@@ -1,5 +1,10 @@
 // Read-only live release and checkout diagnostics for GitHub Actions.
 // Does not create payment links or handle credentials, orders or customer data.
+import {readFileSync} from 'node:fs';
+import {catalog} from '../store-catalog.js';
+import {retailCatalog} from '../retail-catalog.js';
+const inventory=JSON.parse(readFileSync(new URL('../inventory-status.json',import.meta.url),'utf8')).items||{};
+const candidates=[...catalog,...retailCatalog].filter(p=>{const s=inventory[p.id];return s&&!s.archived&&s.checkState==='in_stock'&&s.lastConfirmedStock>0;}).sort((a,b)=>String(inventory[b.id].lastConfirmedAt).localeCompare(String(inventory[a.id].lastConfirmedAt))).slice(0,3);
 const urls=[
  'https://niksremodeling.com',
  'https://niksremodeling-website.pages.dev'
@@ -29,7 +34,7 @@ for(const base of urls){
  if(readiness.ok){
   try{
    const json=JSON.parse(readiness.text);
-   config={checkoutReadyForVerification:json.checkoutReadyForVerification===true,checks:json.checks};
+   config={checkoutReadyForVerification:json.checkoutReadyForVerification===true,paymentEnvironment:json.paymentEnvironment||'unverified',checks:json.checks};
   }catch{}
  }
 
@@ -41,7 +46,7 @@ for(const base of urls){
     signal:AbortSignal.timeout(timeout)
    });
    const data=await response.json();
-   return {http:response.status,providerRateVerified:response.ok&&data.mode==='zip-upper-estimate'&&typeof data.ratePercent==='number',reason:response.ok?null:String(data.error||'Tax preview unavailable').slice(0,140)};
+   return {http:response.status,providerRateVerified:response.ok&&data.mode==='zip-upper-estimate'&&typeof data.ratePercent==='number',providerHttpStatus:data.providerHttpStatus??null,providerCode:data.providerCode??null,reason:response.ok?null:String(data.error||'Tax preview unavailable').slice(0,140)};
   }catch(error){return {http:0,providerRateVerified:false,reason:String(error?.message||error).slice(0,140)};}
  }
  const liveTax=await taxPreview();
@@ -49,9 +54,21 @@ for(const base of urls){
  // address. Never create a Square payment link or an order in monitoring.
  let checkoutQuote=null;
  if(new URL(base).host==='niksremodeling.com'){
+  const productChecks=[];
+  let selection=null;
+  for(const candidate of candidates){
+   const detail=await read(base+'/api/store-product?product='+encodeURIComponent(candidate.id));
+   try{
+    const body=JSON.parse(detail.text||'{}');
+    const variant=(body.variants||[]).find(v=>v.id&&Number(v.usStock)>0&&Number.isSafeInteger(v.priceCents)&&v.priceCents>0);
+    productChecks.push({product:candidate.id,http:detail.status,stockConfirmed:detail.ok&&body.warehouseCountry==='US'&&!!variant});
+    if(detail.ok&&body.warehouseCountry==='US'&&body.inStockUS&&variant){selection={product:candidate.id,variant:variant.id};break;}
+   }catch{productChecks.push({product:candidate.id,http:detail.status,stockConfirmed:false});}
+  }
+  if(!selection){checkoutQuote={ready:false,failingStage:'product selection',reason:'No current in-stock diagnostic product could be verified.',productChecks};}
+  else {
   const params=new URLSearchParams({
-   product:'1963146233541074945',
-   variant:'1963146233666904066',
+   ...selection,
    zip:'30117',address:'315 Bradley Street',city:'Carrollton',state:'GA'
   });
   const result=await read(base+'/api/store-quote?'+params);
@@ -59,6 +76,7 @@ for(const base of urls){
    const body=JSON.parse(result.text||'{}');
    checkoutQuote={
     http:result.status,
+    product:selection.product, productChecks,
     checkoutPaused:body.checkoutPaused===true,
     failingStage:result.ok?null:(typeof body.stage==='string'?body.stage:null),
     ready:result.ok&&body.checkoutEnabled===true&&
@@ -72,7 +90,8 @@ for(const base of urls){
     reason:result.ok?null:String(body.error||result.error||'Quote unavailable').slice(0,200)
    };
   }catch(error){
-   checkoutQuote={http:result.status,ready:false,reason:String(error?.message||error).slice(0,160)};
+   checkoutQuote={http:result.status,ready:false,productChecks,reason:String(error?.message||error).slice(0,160)};
+  }
   }
  }
 
