@@ -793,7 +793,7 @@ window.renderProjectPackageOptions=function(id,project){
       basic:'/assets/bedroom-basic-commons.jpg',
       standard:'/assets/bed.jpg',
       deluxe:'https://commons.wikimedia.org/wiki/Special:FilePath/Cozy_bedroom_with_a_large_bed_and_simple_decor_in_a_modern_home.jpg?width=900',
-      custom:'https://commons.wikimedia.org/wiki/Special:FilePath/Balanced_Modern_Bedroom_Design_with_Neutral_Tones_and_Layered_Lighting.jpg?width=900'
+      custom:'/assets/approved-807c60a6001a.jpg'
     },
     'dining-room':{
       basic:'/assets/approved-a051ee7e1935.jpg',
