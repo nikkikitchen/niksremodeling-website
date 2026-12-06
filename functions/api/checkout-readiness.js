@@ -33,6 +33,7 @@ export async function onRequestGet({request,env={}}) {
   supplier:freightConfigured?'configured':'needs setup',
   destination:!hasZip?'enter ZIP':'eligible for shipping quote'};
  return Response.json({checkoutReadyForVerification:ready,checkoutPaused:false,configurationReadyForTesting:ready,
+  paymentEnvironment:env.SQUARE_ENVIRONMENT==='sandbox'?'sandbox':!env.SQUARE_ENVIRONMENT||env.SQUARE_ENVIRONMENT==='production'?'production':'invalid',
   checks:{...checks,onlinePurchases:'verification required'},
   note:'Configuration checks do not verify any transaction. Sandbox acceptance is still required. Online payment is available only for a single retail item after US stock, delivered shipping, exact destination-address tax and Square total are reverified. Projects and unverified orders remain quote-only.'},
   {headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
