@@ -24,7 +24,8 @@ export async function onRequestGet({request,env={}}){
    variants,warehouseCountry:'US',originVerified:false,inStockUS:variants.length>0,
    checkoutEnabled:false
   },{headers:{'Cache-Control':'public, max-age=120'}});
- }catch{
+ }catch(error){
+  if(/\bCJ code 1602002\b/.test(String(error?.message||'')))return Response.json({error:'This product is no longer available from the supplier.',removedFromSale:true},{status:404,headers:{'Cache-Control':'no-store'}});
   return Response.json({error:'U.S. warehouse price or inventory could not be verified.'},{status:503,headers:{'Cache-Control':'no-store'}});
  }
 }
