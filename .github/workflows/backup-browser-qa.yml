@@ -1,0 +1,63 @@
+name: Backup browser QA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/backup-browser-qa.yml'
+permissions:
+  contents: read
+jobs:
+  bedroom-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Install Playwright in a temporary directory
+        run: |
+          mkdir -p "$RUNNER_TEMP/browser-qa"
+          cd "$RUNNER_TEMP/browser-qa"
+          npm install --no-save --ignore-scripts playwright@1.65.2
+          npx playwright install --with-deps chromium
+      - name: Test desktop and mobile Guest Bedroom page (read-only)
+        run: |
+          cd "$RUNNER_TEMP/browser-qa"
+          node <<'NODE'
+          const { chromium, devices } = require('playwright');
+          const url = 'https://niksremodeling.com/project.html?project=bedroom-guest-room';
+          (async () => {
+            const browser = await chromium.launch();
+            let failed = false;
+            try {
+              for (const [label, options] of [
+                ['Desktop', { viewport: { width: 1440, height: 900 } }],
+                ['Mobile (emulated)', devices['Pixel 7']]
+              ]) {
+                const context = await browser.newContext(options);
+                const page = await context.newPage();
+                const issues = new Set();
+                const relevant = r => ['document','image','stylesheet','script','font'].includes(r.resourceType());
+                page.on('requestfailed', r => {
+                  if (relevant(r)) issues.add('Request failed: ' + r.url() + ' ' + r.failure()?.errorText);
+                });
+                page.on('response', r => {
+                  if (relevant(r.request()) && r.status() >= 400) issues.add('HTTP ' + r.status() + ': ' + r.url());
+                });
+                page.on('pageerror', e => issues.add('JavaScript exception: ' + e.message));
+                page.on('console', m => { if (m.type() === 'error') console.log('Browser console: ' + m.text()); });
+                try {
+                  await page.goto(url, {waitUntil:'domcontentloaded',timeout:45000});
+                  await page.waitForFunction(() => /bedroom/i.test(document.body.innerText) && document.images.length >= 4, { }, { timeout: 25000 });
+                  await page.evaluate(() => { for (const i of document.images) i.loading = 'eager'; });
+                  await page.waitForFunction(() => [...document.images].every(i => i.complete), {}, {timeout:20000}).catch(() => issues.add('Image loading exceeded 20 seconds'));
+                  const images = await page.evaluate(() => [...document.images].map(i => ({url:i.currentSrc || i.src,alt:i.alt,width:i.naturalWidth,complete:i.complete})));
+                  console.log(label + ' image results: ' + JSON.stringify(images,null,2));
+                  for (const i of images) if (!i.complete || !i.width) issues.add('Broken or unfinished image: ' + i.url);
+                } catch (e) { issues.add('Page test failed: ' + e.message); }
+                finally { await context.close(); }
+                console.log(label + ': ' + (issues.size ? 'FAIL' : 'PASS'));
+                for (const issue of issues) console.log(issue);
+                if (issues.size) failed = true;
+              }
+            } finally { await browser.close(); }
+            if (failed) process.exitCode = 1;
+          })().catch(e => {console.error(e); process.exitCode = 1;});
+          NODE
