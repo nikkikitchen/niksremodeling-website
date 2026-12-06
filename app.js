@@ -934,16 +934,16 @@ function cartCheckoutSummary(items){
  ${hasProjectWork?'<p class="nr-cart-weekly-draw-note" style="font-size:.82rem;color:#596777;margin:2px 0 10px">Weekly draws for completed work.</p>':''}
  ${items.some(x=>x.packageAllowanceCredit)?'<p class="nr-cart-quote-note">Fixture credits are confirmed in the final invoice.</p>':''}
  </div>
- <div style="margin:14px 0;padding:12px;border:1px solid #dfe5ea;border-radius:8px"><a href="/project-payment.html" class="btn outline">Make a Project Payment</a><p class="calc-note">For an agreed invoice or project amount only. This separate Square payment option does not automatically transfer your cart total.</p></div>
+ <div style="margin:14px 0;padding:12px;border:1px solid #dfe5ea;border-radius:8px"><a id="standalone-square-pay" href="/project-payment.html" class="btn primary" style="display:block;text-align:center">Pay Now</a><p class="calc-note">Pay an agreed amount toward your order or project using Square. The cart is an estimate, not an invoice. Payments are credited to your job after verification; any remaining balance is still due. Payment alone does not confirm an order or start date.</p></div>
  <p id="cart-verified-breakdown" class="calc-note" role="status" hidden></p>
  <p id="cart-tax-status" class="calc-note" role="status" aria-live="polite" hidden>Tax and delivery are estimates.</p>
- <div class="nr-cart-pay-controls" ${!retailCheckoutEligible?'hidden':''} style="margin-top:14px;padding-top:14px;border-top:1px solid #dfe5ea">
+ <div class="nr-cart-pay-controls" hidden style="margin-top:14px;padding-top:14px;border-top:1px solid #dfe5ea">
  <label class="nr-cart-terms" style="display:flex;align-items:center;gap:9px"><input type="checkbox" id="cart-terms-agree" onchange="updateCartPayButton()"> <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</span></label>
  <label>Receipt email <input type="email" id="cart-receipt-email" autocomplete="email" maxlength="254"></label>
  <button class="btn primary" id="cart-pay-button" type="button" disabled style="margin-top:12px;padding:10px 22px">Continue to checkout</button>
  <p class="calc-note" id="cart-pay-status" role="status">Online payments temporarily unavailable while tax and shipping are verified.</p>
  </div>
- ${!retailCheckoutEligible?'<div class="nr-cart-approval-next"><button class="btn primary" id="project-checkout-button" type="button" style="width:100%;margin-bottom:8px">Continue to checkout</button>'+(hasProjectWork?'<a class="btn outline" href="#cart-scheduling" aria-controls="cart-scheduling" aria-expanded="false">Request start date</a>':'')+'</div>':''}
+ ${!retailCheckoutEligible?'<div class="nr-cart-approval-next"><button class="btn outline" id="project-checkout-button" type="button" style="width:100%;margin-bottom:8px">Request confirmed quote</button>'+(hasProjectWork?'<a class="btn outline" href="#cart-scheduling" aria-controls="cart-scheduling" aria-expanded="false">Request start date</a>':'')+'</div>':''}
  </section>`;
 }
 function cartSchedulingRequestMarkup(items){
