@@ -6,7 +6,7 @@ const NO_STORE={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 const moneyValid = n=>Number.isSafeInteger(n)&&n>=0&&n<=100000000;
 const validRate = n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=0.25;
 const rateMoney = (cents,rate)=>Math.round(cents*rate);
-const failure=(message,status=503)=>Response.json({error:message,estimateOnly:true},{status,headers:NO_STORE});
+const failure=(message,status=503,diagnostic={})=>Response.json({error:message,estimateOnly:true,...diagnostic},{status,headers:NO_STORE});
 export async function onRequestPost({request,env={}}) {
   const origin=request.headers.get('Origin');
   if(origin&&origin!==new URL(request.url).origin)
@@ -30,15 +30,19 @@ export async function onRequestPost({request,env={}}) {
   const url=new URL('https://api.zip-tax.com/request/v60');
   if(fullAddress)url.searchParams.set('address',[address,city,state,zip,'USA'].join(', '));
   else url.searchParams.set('postalcode',zip);
+  let providerHttpStatus=null,providerCode=null;
   try {
     const response=await fetch(url,{headers:{'X-API-KEY':String(env.ZIPTAX_API_KEY),'Accept':'application/json'},signal:AbortSignal.timeout(10000)});
-    if(!response.ok)throw Error('Tax provider unavailable');
+    providerHttpStatus=response.status;
     const data=await response.json();
-    const code=Number(data?.metadata?.response?.code??data?.rCode);
+    const rawCode=data?.metadata?.response?.code??data?.rCode;
+    if(/^\d{3}$/.test(String(rawCode??'')))providerCode=Number(rawCode);
+    if(!response.ok)throw Error('Tax provider unavailable');
+    const code=providerCode;
     if(code!==100)throw Error('Tax provider did not confirm the location');
     let rate,shippingTaxable=false,mode='zip-upper-estimate';
     if(fullAddress){
-      const matches=(data.taxSummaries||[]).filter(x=>x.taxType==='SALES_TAX'&&validRate(Number(x.rate)));
+      const matches=(data.taxSummaries||[]).filter(x=>x.taxType==='SALES_TAX'&&validRate(x.rate));
       if(matches.length!==1||!data.addressDetail?.normalizedAddress)
         throw Error('Delivery address could not be verified');
       // Do not accept a geocoded address in another ZIP.
@@ -48,7 +52,7 @@ export async function onRequestPost({request,env={}}) {
       shippingTaxable=data.shipping?.taxable==='Y';
       mode='address-estimate';
     } else {
-      const rates=(data.results||[]).map(x=>Number(x.taxSales)).filter(validRate);
+      const rates=(data.results||[]).map(x=>x.taxSales).filter(validRate);
       if(!rates.length||rates.length!==data.results.length)
         throw Error('ZIP tax rates are not verified');
       rate=Math.max(...rates);
@@ -65,6 +69,6 @@ export async function onRequestPost({request,env={}}) {
        :'Conservative ZIP-code estimate, using the highest listed general sales-tax rate. Exact delivery address and taxability may reduce the amount.'
     },{headers:NO_STORE});
   }catch {
-    return failure('A verified tax rate is unavailable for this location. Tax will be confirmed before payment.');
+    return failure('A verified tax rate is unavailable for this location. Tax will be confirmed before payment.',503,{...(providerHttpStatus===null?{}:{providerHttpStatus}),...(providerCode===null?{}:{providerCode})});
   }
 }
