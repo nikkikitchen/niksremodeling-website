@@ -1,7 +1,7 @@
 // Resolve a verified destination-address general sales-tax rate.
 // Tax service reports a general rate; this does not establish nexus or exemptions.
 // This checkout is limited to ordinary taxable retail merchandise.
-const validRate=n=>Number.isFinite(n)&&n>=0&&n<=0.25;
+const validRate=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=0.25;
 export async function destinationSalesTax(env,{zip,address,city,state}){
  if(!/^\d{5}$/.test(String(zip||''))||
     !/^[-\w .#'/]{3,150}$/.test(String(address||''))||
@@ -16,11 +16,11 @@ export async function destinationSalesTax(env,{zip,address,city,state}){
  const data=await response.json();
  if(Number(data?.metadata?.response?.code??data?.rCode)!==100)
   throw Error('Destination tax provider could not confirm that address.');
- const matches=(data.taxSummaries||[]).filter(x=>x.taxType==='SALES_TAX'&&validRate(Number(x.rate)));
+ const matches=(data.taxSummaries||[]).filter(x=>x.taxType==='SALES_TAX'&&validRate(x.rate));
  if(matches.length!==1||!data.addressDetail?.normalizedAddress||
     !new RegExp('\\b'+zip+'(?:-\\d{4})?\\b').test(data.addressDetail.normalizedAddress))
   throw Error('Delivery address or tax rate could not be verified.');
- const rate=Number(matches[0].rate);
+ const rate=matches[0].rate;
  // Fail closed if provider cannot establish whether freight is taxable.
  if(!['Y','N'].includes(data.shipping?.taxable))
   throw Error('Shipping tax treatment is not confirmed.');
