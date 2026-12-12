@@ -156,7 +156,7 @@ window.projectGroupChoices=group=>{
 window.renderCustomProjects=()=>window.renderOutdoorProjects('custom');
 window.renderThemedRooms=()=>window.renderOutdoorProjects(true);
 window.renderOutdoorProjects=(themed=false)=>{
- document.body.innerHTML=header()+'<main class="wrap section"><a class="project-back" href="/#projects">← All Projects</a><h1>'+ (themed==='custom'?'More Ideas':themed?'Themed Rooms':'Outdoor Projects') +'</h1><p class="lead">'+(themed==='custom'?'Choose a finish or feature to make your space your own.':themed?'Choose a room to explore ideas and plan your work.':'Choose an outdoor area to explore ideas and plan your work.')+'</p><div class="tile-grid project-grid" id="outdoor-project-grid"></div></main>'+footer();
+ document.body.innerHTML=header()+'<main class="wrap section"><a class="project-back" href="/#projects">← All Projects</a><h1>'+ (themed==='custom'?'Custom Projects & More Ideas':themed?'Themed Rooms':'Concrete & Outdoor Projects') +'</h1><p class="lead">'+(themed==='custom'?'Choose a finish or feature to make your space your own.':themed?'Choose a room to explore ideas and plan your work.':'Choose an outdoor area to explore ideas and plan your work.')+'</p><div class="tile-grid project-grid" id="outdoor-project-grid"></div></main>'+footer();
  const group=themed==='custom'?'custom':themed?'themed-rooms':'concrete';
  const grid=document.getElementById('outdoor-project-grid');
  for(const item of window.projectGroupChoices(group)){
