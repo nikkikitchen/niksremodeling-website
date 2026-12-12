@@ -27,3 +27,8 @@
 .btr-links>*{min-width:0;max-width:100%}
 .btr-main img,.btr-main video,.btr-main iframe{max-width:100%}
 @media(max-width:700px){.btr-links>.btr-link{width:100%;white-space:normal}.btr-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* QA-ABO1 / QA-BEY1 / QA-COM1: keep the top-line cart badge in normal flow on phones. */
+@media(max-width:820px){
+ body[data-page="beyond-roof"] .topline-cart .cart-count{position:static;inset:auto;flex-shrink:0;vertical-align:middle}
+}
