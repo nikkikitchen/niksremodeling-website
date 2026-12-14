@@ -1,0 +1,43 @@
+name: Public service-area place ID check
+on:
+  push:
+    branches: [service-area-place-id-check]
+    paths: ['.github/workflows/service-area-place-id-check.yml']
+permissions:
+  contents: read
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Look up public county IDs
+        shell: bash
+        run: |
+          cat > lookup.cjs <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch();
+            const counties=['Cleburne County, Alabama','Calhoun County, Alabama','Randolph County, Alabama','Carroll County, Georgia','Haralson County, Georgia','Polk County, Georgia'];
+            for(const county of counties){
+              const page=await browser.newPage();
+              try{
+                await page.goto('https://maps-docs-team.web.app/samples/places-placeid-finder/dist/',{waitUntil:'domcontentloaded',timeout:25000});
+                const field=page.locator('gmp-place-autocomplete input').first();
+                await field.waitFor({state:'visible',timeout:15000});
+                await field.fill(county);
+                const option=page.getByRole('option').filter({hasText:county.split(',')[0]}).first();
+                if(await option.isVisible({timeout:5000})) await option.click();
+                else {await page.waitForTimeout(2500);await field.press('ArrowDown');await field.press('Enter');}
+                await page.waitForFunction(()=>document.querySelector('#place-id')?.textContent?.trim(),{},{timeout:15000});
+                console.log('RESULT',JSON.stringify({query:county,name:await page.locator('#place-name').textContent(),id:await page.locator('#place-id').textContent(),address:await page.locator('#place-address').textContent()}));
+              } catch(e){console.log('LOOKUP_FAILED',county,String(e));}
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node lookup.cjs
