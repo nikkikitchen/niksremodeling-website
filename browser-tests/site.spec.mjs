@@ -45,18 +45,16 @@ test('main project packages, nested hubs, mobile details and custom workflows re
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' horizontal overflow').toBe(true);
  }
 });
-test('Single retail product can initiate verified payment but never uses an unverified estimate',async({page})=>{
+test('Single retail product shows a safe estimate and quote option while automated checkout is paused',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>localStorage.setItem('nr-cart',JSON.stringify([{name:'Test fixture',type:'Product',source:'supplier-retail',qty:1,price:100,productId:'1963146233541074945',variantId:'1963146233666904066'}])));
  await page.goto('/project-cart.html');
  await expect(page.locator('.cart-checkout-summary')).toHaveCount(1);
- await expect(page.locator('#cart-pay-button')).toBeDisabled();
- await page.locator('#cart-terms-agree').check();await expect(page.locator('#cart-pay-button')).toBeEnabled();
+ await expect(page.locator('#cart-pay-button')).toBeHidden();
+ await expect(page.getByRole('button',{name:'Request confirmed quote',exact:true})).toBeVisible();
+ await expect(page.locator('#standalone-square-pay')).toHaveAttribute('href','/project-payment.html');
  await expect(page.locator('#cart-shipping-zip')).toBeVisible();
  await expect(page.locator('#square-ship-address')).toBeVisible();
- await page.locator('#cart-receipt-email').fill('buyer@example.test');
- await page.locator('#cart-pay-button').click();
- await expect(page.locator('#cart-pay-status')).toContainText('complete delivery street');
  await expect(page.locator('#cart-tax-amount')).toHaveText('$0.00');
  await expect(page.locator('#cart-estimated-total')).toContainText('tax pending');
  await expect(page.locator('#cart-estimated-total')).toBeHidden();

@@ -4,26 +4,23 @@ test.beforeEach(async({page})=>{
  await page.route('**/api/**',route=>route.fulfill({status:503,json:{error:'Verification unavailable',checkoutEnabled:false}}));
  await page.route(/https:\/\//,route=>route.abort());
 });
-test('homepage to shopping cart verifies final total and sends stable checkout identity',async({page})=>{
- let request,quotes=0;
+test('retail cart offers a confirmed quote without initiating payment while checkout is paused',async({page})=>{
+ const calls=[];page.on('request',r=>{if(/\/api\/(store-checkout|store-quote|project-checkout)(?:\?|$)/.test(r.url()))calls.push(r.url());});
  await page.goto('/');const menu=page.locator('button[aria-controls$="shopping-menu"]:visible').first();const id=await menu.getAttribute('aria-controls');await menu.click();await page.locator('#'+id+' a[href="/appliances.html"]').first().click();
  await expect(page).toHaveURL(/appliances.html/);
  await page.evaluate(item=>localStorage.setItem('nr-cart',JSON.stringify([item])),product);
  await page.goto('/project-cart.html');
- await page.locator('#cart-shipping-zip').fill('30117');await page.locator('#square-ship-address').fill('123 Main St');await page.locator('#square-ship-city').fill('Carrollton');await page.locator('#square-ship-state').fill('GA');
- await page.locator('#cart-receipt-email').fill('buyer@example.test');await page.locator('#cart-terms-agree').check();
- await page.route('**/api/store-quote?**',route=>{quotes++;return route.fulfill({json:{checkoutEnabled:true,productCents:10000,deliveryCents:1537,taxCents:808,totalCents:12345,variantId:product.variantId,stock:10}});});
- await page.route('**/api/store-checkout',route=>{request=route.request().postDataJSON();return route.fulfill({status:503,json:{error:'Processor unavailable'}});});
- page.on('dialog',d=>d.accept());
- await page.locator('#cart-pay-button').click();await expect(page.locator('#cart-pay-status')).toContainText('Processor unavailable');
- await expect(page.locator('#cart-verified-breakdown')).toContainText('merchandise $100.00 + delivery $15.37 + destination sales tax $8.08 = $123.45');
- const first=request.requestId;expect(request.expectedTotal).toBe(12345);expect(request.email).toBe('buyer@example.test');expect(request.termsAccepted).toBe(true);
- await page.reload();await page.locator('#cart-shipping-zip').fill('30117');await page.locator('#square-ship-address').fill('123 Main St');await page.locator('#square-ship-city').fill('Carrollton');await page.locator('#square-ship-state').fill('GA');await page.locator('#cart-receipt-email').fill('buyer@example.test');await page.locator('#cart-terms-agree').check();
- await page.locator('#cart-pay-button').click();await expect(page.locator('#cart-pay-status')).toContainText('Processor unavailable');expect(request.requestId).toBe(first);expect(quotes).toBe(2);
+ await expect(page.locator('#cart-pay-button')).toBeHidden();
+ await expect(page.locator('#standalone-square-pay')).toHaveAttribute('href','/project-payment.html');
+ await page.getByRole('button',{name:'Request confirmed quote',exact:true}).click();
+ await expect(page).toHaveURL(/payment.html#cart/);
+ await expect(page.locator('#payment-details')).toContainText('Verified fixture');
+ await expect(page.locator('#request-approval')).toHaveAttribute('href',/^mailto:contact@niksremodeling.com/);
+ expect(calls).toEqual([]);
 });
-test('multi-item, multiple quantity and mixed carts remain explicitly quote-only',async({page})=>{
+test('multi-item, multiple quantity and mixed carts offer confirmed quotes without automated payment',async({page})=>{
  for(const items of [[product,product],[{...product,qty:2}],[product,{name:'Labor',type:'Labor',price:150,qty:1}]]){
-  await page.goto('/');await page.evaluate(items=>localStorage.setItem('nr-cart',JSON.stringify(items)),items);await page.goto('/project-cart.html');await expect(page.locator('#cart-pay-button')).toBeHidden();await expect(page.getByRole('button',{name:'Continue to checkout',exact:true})).toHaveCount(1);await expect(page.locator('#project-checkout-button')).toBeEnabled();
+  await page.goto('/');await page.evaluate(items=>localStorage.setItem('nr-cart',JSON.stringify(items)),items);await page.goto('/project-cart.html');await expect(page.locator('#cart-pay-button')).toBeHidden();await expect(page.getByRole('button',{name:'Request confirmed quote',exact:true})).toHaveCount(1);await expect(page.locator('#project-checkout-button')).toBeEnabled();
  }
 });
 test('measured Accent Standard requests scheduling and displays received reference without booking confirmation',async({page})=>{

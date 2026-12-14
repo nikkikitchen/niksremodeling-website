@@ -913,7 +913,6 @@ function cartCheckoutSummary(items){
  const remainingShippingPending=unconfirmedPackages.length>0||pendingRoomPackages.length>0||items.some(x=>!x.hiddenFromCustomer&&x.shippingAndTaxNotIncluded&&!supplierShippingItems.includes(x));
  const isRetailOnly=items.filter(x=>!x.hiddenFromCustomer).every(x=>['supplier-retail','bathroom-retail'].includes(x.source));
  const checkoutItem=visibleItems[0];
- const retailCheckoutEligible=visibleItems.length===1&&['supplier-retail','bathroom-retail'].includes(checkoutItem?.source)&&!!checkoutItem.productId&&!!checkoutItem.variantId&&Number(checkoutItem.qty)===1&&!checkoutItem.pricingPending&&!checkoutItem.installationRequested&&!checkoutItem.suppliesRequested&&!checkoutItem.packageAllowanceCredit;
  const servicesSubtotal=combinedEstimatedTotal-amount+packageStartingTotal;
  const servicesPending=pendingRoomPackages.length>0||estimatedLabor.pending||pendingSupplies;
  const hasPendingPrice=unpriced||servicesPending;
@@ -943,7 +942,7 @@ function cartCheckoutSummary(items){
  <button class="btn primary" id="cart-pay-button" type="button" disabled style="margin-top:12px;padding:10px 22px">Continue to checkout</button>
  <p class="calc-note" id="cart-pay-status" role="status">Online payments temporarily unavailable while tax and shipping are verified.</p>
  </div>
- ${!retailCheckoutEligible?'<div class="nr-cart-approval-next"><button class="btn outline" id="project-checkout-button" type="button" style="width:100%;margin-bottom:8px">Request confirmed quote</button>'+(hasProjectWork?'<a class="btn outline" href="#cart-scheduling" aria-controls="cart-scheduling" aria-expanded="false">Request start date</a>':'')+'</div>':''}
+ ${'<div class="nr-cart-approval-next"><button class="btn outline" id="project-checkout-button" type="button" style="width:100%;margin-bottom:8px">Request confirmed quote</button>'+(hasProjectWork?'<a class="btn outline" href="#cart-scheduling" aria-controls="cart-scheduling" aria-expanded="false">Request start date</a>':'')+'</div>'}
  </section>`;
 }
 function cartSchedulingRequestMarkup(items){
