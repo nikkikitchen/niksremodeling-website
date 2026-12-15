@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = new URL('../dist/', import.meta.url);
-const files = ['customer-flow.css','payment.html','payment.js','project-payment.html','project-package-photos.js','catalog.html','catalog-client.js','material-price-reference.json', 'material-price-reference.html', 'material-prices.js', 'reference-catalog.js', 'inventory-status.json', 'real-products.js', 'retail-catalog.js', 'bathroom-catalog.js', 'store-cards.js', 'store-catalog.js', 'store.js', 'store.css', 'bathroom-shop.js', 'lumber-shop.js', 'material-shop.js', 'supplies-shop.js', 'index.html', 'giveaway.html', '2026-christmas-giveaway.html', 'beyond-the-roof.html', 'about-niks.html', 'life-beyond-work.html', 'community-circle.html', 'marketing-comics.html', 'beyond-roof.css', 'product-search.html', 'product-search.js', 'shopping.html', 'contact.html', 'other.html', 'shop-installed.html', 'shop-installed.js', 'room-projects.js', 'shopping-flow.js', 'calculator-steps.js', 'project.html', 'materials.html', 'supplies.html', 'tools.html', 'products.html',
+const files = ['customer-flow.css','payment.html','payment.js','project-payment.html','project-package-photos.js','catalog.html','catalog-client.js','material-price-reference.json', 'material-price-reference.html', 'material-prices.js', 'reference-catalog.js', 'inventory-status.json', 'real-products.js', 'retail-catalog.js', 'bathroom-catalog.js', 'store-cards.js', 'store-catalog.js', 'store.js', 'store.css', 'bathroom-shop.js', 'lumber-shop.js', 'material-shop.js', 'supplies-shop.js', 'index.html', '404.html', 'giveaway.html', '2026-christmas-giveaway.html', 'beyond-the-roof.html', 'about-niks.html', 'life-beyond-work.html', 'community-circle.html', 'marketing-comics.html', 'beyond-roof.css', 'product-search.html', 'product-search.js', 'shopping.html', 'contact.html', 'other.html', 'shop-installed.html', 'shop-installed.js', 'room-projects.js', 'shopping-flow.js', 'calculator-steps.js', 'project.html', 'materials.html', 'supplies.html', 'tools.html', 'products.html',
   'furniture.html', 'bathroom.html', 'appliances.html', 'cabinets.html', 'installation.html', 'terms.html', 'labor-price-review.html', 'labor-price-chart.html', 'room-labor.html',
   'calculators.html', 'project-cart.html', 'material-flooring.html', 'material-tile-stone.html', 'material-drywall.html', 'material-lumber.html', 'material-wood.html', 'material-trim-molding.html', 'material-paint-finishes.html', 'material-insulation.html', 'material-roofing.html', 'material-siding-exterior.html', 'material-doors-windows.html', 'material-concrete-masonry.html', 'styles.css', 'app.js', 'project-calculator-options.js', 'calculator-simple-flow.js', 'project-options.js',
   '_headers', '.nojekyll', 'robots.txt', 'sitemap.xml'];
@@ -52,6 +52,14 @@ for(const [page,script] of Object.entries(shoppingPageScripts)){
   throw Error('Shopping page missing its selector: '+page+' → '+script);
 }
 const availablePages = new Set(files.filter(file=>file.endsWith('.html')));
+// Search engines and link previews need metadata in the HTML, before JavaScript.
+for (const file of availablePages) {
+  const html = readFileSync(new URL('../'+file,import.meta.url),'utf8');
+  const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0] || '';
+  if (!/<title\b[^>]*>\s*[^<]+<\/title>/i.test(head)) throw Error('Missing static title: '+file);
+  if (!/<meta\b[^>]*name\s*=\s*["']description["'][^>]*content\s*=\s*["'][^"']+/i.test(head) && !/<meta\b[^>]*content\s*=\s*["'][^"']+[^>]*name\s*=\s*["']description["']/i.test(head)) throw Error('Missing static description: '+file);
+}
+
 let testedPhotos=0,testedLinks=0;
 for (const file of integrityPages) {
   const content=readFileSync(new URL('../'+file,import.meta.url),'utf8');
