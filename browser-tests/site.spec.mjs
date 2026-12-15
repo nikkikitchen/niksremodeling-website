@@ -27,6 +27,9 @@ test('main project packages, nested hubs, mobile details and custom workflows re
   const cards=page.locator('.pkg-choice');
   if(id==='room-additions'){
    await expect(page.locator('a[href*="additionType="]')).toHaveCount(4);
+   const photo=page.locator('main .room-additions-example img');
+   await expect(photo).toBeVisible();
+   await expect.poll(()=>photo.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
    await page.locator('a[href*="additionType="]').first().click();
    await expect(page.locator('main')).toContainText('reviewed on site before pricing');
   }else if(['custom','concrete','themed-rooms'].includes(id)){
