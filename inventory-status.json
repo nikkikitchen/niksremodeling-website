@@ -13,15 +13,15 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 28272,
+      "lastConfirmedStock": 28195,
       "zeroDays": 0
     },
     "1892472957228335106": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
-      "lastConfirmedStock": 6665,
+      "lastConfirmedAt": "2026-12-16",
+      "lastConfirmedStock": 6450,
       "zeroDays": 0
     },
     "1908816726840504322": {
@@ -29,7 +29,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 605,
+      "lastConfirmedStock": 602,
       "zeroDays": 0
     },
     "1909112753254494210": {
@@ -37,7 +37,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 310,
+      "lastConfirmedStock": 299,
       "zeroDays": 0
     },
     "1909114817890877441": {
@@ -85,7 +85,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 113,
+      "lastConfirmedStock": 112,
       "zeroDays": 0
     },
     "1952786002980601858": {
@@ -93,7 +93,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 179,
+      "lastConfirmedStock": 176,
       "zeroDays": 0
     },
     "1953118592263114754": {
@@ -101,7 +101,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 3299,
+      "lastConfirmedStock": 3296,
       "zeroDays": 0
     },
     "1953134790539333633": {
@@ -109,12 +109,12 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 328,
+      "lastConfirmedStock": 322,
       "zeroDays": 0
     },
     "1956577654308847618": {
       "archived": false,
-      "checkState": "in_stock",
+      "checkState": "unknown",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 1215,
@@ -125,7 +125,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 20672,
+      "lastConfirmedStock": 20502,
       "zeroDays": 0
     },
     "1963146233541074945": {
@@ -136,10 +136,10 @@
     },
     "1985992962627067905": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-14",
-      "lastConfirmedStock": 1705,
+      "lastConfirmedAt": "2026-12-16",
+      "lastConfirmedStock": 1478,
       "zeroDays": 0
     },
     "1988920624246984705": {
@@ -148,7 +148,7 @@
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 0,
-      "zeroDays": 6
+      "zeroDays": 1
     },
     "1991192111077122050": {
       "archived": false,
@@ -163,40 +163,40 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 126,
+      "lastConfirmedStock": 122,
       "zeroDays": 0
     },
     "1992915068682805249": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-14",
-      "lastConfirmedStock": 121,
+      "lastConfirmedAt": "2026-12-16",
+      "lastConfirmedStock": 119,
       "zeroDays": 0
     },
     "1992928918367924226": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-14",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 22,
       "zeroDays": 0
     },
     "1992929083926167554": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-14",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 29,
       "zeroDays": 0
     },
     "1992983344353558529": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "out_of_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 0,
-      "zeroDays": 5
+      "zeroDays": 6
     },
     "1993021857753120769": {
       "archived": false,
@@ -216,11 +216,11 @@
     },
     "1993033437579866113": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "out_of_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-13",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 0,
-      "zeroDays": 3
+      "zeroDays": 1
     },
     "1997962863887962114": {
       "archived": false,
@@ -248,9 +248,9 @@
     },
     "1998933236104486914": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 230,
       "zeroDays": 0
     },
@@ -264,9 +264,9 @@
     },
     "1998933646168330241": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 110,
       "zeroDays": 0
     },
@@ -280,18 +280,18 @@
     },
     "1998934422786334722": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 298,
       "zeroDays": 0
     },
     "2001203482880552961": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-14",
-      "lastConfirmedStock": 1024,
+      "lastConfirmedAt": "2026-12-16",
+      "lastConfirmedStock": 975,
       "zeroDays": 0
     },
     "2001217556465512450": {
@@ -308,7 +308,7 @@
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 0,
-      "zeroDays": 2
+      "zeroDays": 1
     },
     "2001489134443012097": {
       "archived": false,
@@ -355,7 +355,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 409,
+      "lastConfirmedStock": 393,
       "zeroDays": 0
     },
     "2001504349855391745": {
@@ -363,7 +363,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 208,
+      "lastConfirmedStock": 205,
       "zeroDays": 0
     },
     "2001510513150238722": {
@@ -371,7 +371,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 50,
+      "lastConfirmedStock": 46,
       "zeroDays": 0
     },
     "2001510938970615809": {
@@ -380,7 +380,7 @@
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 0,
-      "zeroDays": 6
+      "zeroDays": 1
     },
     "2001511583781941249": {
       "archived": false,
@@ -388,14 +388,14 @@
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 0,
-      "zeroDays": 6
+      "zeroDays": 1
     },
     "2001516430088445954": {
       "archived": false,
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 228,
+      "lastConfirmedStock": 205,
       "zeroDays": 0
     },
     "2001529158386499586": {
@@ -404,15 +404,15 @@
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 0,
-      "zeroDays": 3
+      "zeroDays": 1
     },
     "2001529529031913473": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "out_of_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 0,
-      "zeroDays": 2
+      "zeroDays": 3
     },
     "2001908774883225601": {
       "archived": false,
@@ -424,17 +424,17 @@
     },
     "2001908887999410178": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 196,
       "zeroDays": 0
     },
     "2001910611523706882": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 82,
       "zeroDays": 0
     },
@@ -456,7 +456,7 @@
     },
     "2003343334919000066": {
       "archived": false,
-      "checkState": "in_stock",
+      "checkState": "unknown",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 646,
@@ -464,7 +464,7 @@
     },
     "2003344133462077442": {
       "archived": false,
-      "checkState": "in_stock",
+      "checkState": "unknown",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 734,
@@ -483,7 +483,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 315,
+      "lastConfirmedStock": 310,
       "zeroDays": 0
     },
     "2004469127873077249": {
@@ -496,17 +496,17 @@
     },
     "2005621308835393538": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-14",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 367,
       "zeroDays": 0
     },
     "2005626551095943169": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 328,
       "zeroDays": 0
     },
@@ -536,18 +536,18 @@
     },
     "2013543664478601218": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-14",
-      "lastConfirmedStock": 1406,
+      "lastConfirmedAt": "2026-12-16",
+      "lastConfirmedStock": 1386,
       "zeroDays": 0
     },
     "2016353623737540610": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
-      "lastConfirmedStock": 27,
+      "lastConfirmedAt": "2026-12-16",
+      "lastConfirmedStock": 26,
       "zeroDays": 0
     },
     "2016353805650345985": {
@@ -555,7 +555,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 27,
+      "lastConfirmedStock": 26,
       "zeroDays": 0
     },
     "2018196604472451073": {
@@ -575,31 +575,31 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 38,
+      "lastConfirmedStock": 37,
       "zeroDays": 0
     },
     "2031612090609999873": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "out_of_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 0,
-      "zeroDays": 6
+      "zeroDays": 7
     },
     "2034257963771129857": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
-      "lastConfirmedStock": 1270,
+      "lastConfirmedAt": "2026-12-16",
+      "lastConfirmedStock": 1264,
       "zeroDays": 0
     },
     "2034258550370521090": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
-      "lastConfirmedStock": 550,
+      "lastConfirmedAt": "2026-12-16",
+      "lastConfirmedStock": 546,
       "zeroDays": 0
     },
     "2034840272154693634": {
@@ -616,7 +616,7 @@
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 0,
-      "zeroDays": 6
+      "zeroDays": 1
     },
     "2036380831049629697": {
       "archived": false,
@@ -624,7 +624,7 @@
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 0,
-      "zeroDays": 2
+      "zeroDays": 1
     },
     "2039543055325982722": {
       "archived": false,
@@ -660,9 +660,9 @@
     },
     "2045063087912226818": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-13",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 45,
       "zeroDays": 0
     },
@@ -688,30 +688,30 @@
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 0,
-      "zeroDays": 6
+      "zeroDays": 1
     },
     "2048673899356721154": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
-      "lastConfirmedStock": 5413,
+      "lastConfirmedAt": "2026-12-16",
+      "lastConfirmedStock": 5387,
       "zeroDays": 0
     },
     "2056251884990234625": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-14",
-      "lastConfirmedStock": 4602,
+      "lastConfirmedAt": "2026-12-16",
+      "lastConfirmedStock": 4460,
       "zeroDays": 0
     },
     "2056258889654075394": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
-      "lastConfirmedStock": 5768,
+      "lastConfirmedAt": "2026-12-16",
+      "lastConfirmedStock": 5751,
       "zeroDays": 0
     },
     "2056266457894522881": {
@@ -719,7 +719,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 2495,
+      "lastConfirmedStock": 2485,
       "zeroDays": 0
     },
     "2056628643315499010": {
@@ -727,7 +727,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 317,
+      "lastConfirmedStock": 314,
       "zeroDays": 0
     },
     "2062079592039481346": {
@@ -740,18 +740,18 @@
     },
     "2077626909271822338": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 1567,
       "zeroDays": 0
     },
     "2084905431941939202": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-14",
-      "lastConfirmedStock": 627,
+      "lastConfirmedAt": "2026-12-16",
+      "lastConfirmedStock": 603,
       "zeroDays": 0
     },
     "2085270212241428481": {
@@ -759,7 +759,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 395,
+      "lastConfirmedStock": 371,
       "zeroDays": 0
     },
     "2086729295527268354": {
@@ -767,7 +767,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 323,
+      "lastConfirmedStock": 311,
       "zeroDays": 0
     },
     "2087070332347478018": {
@@ -775,7 +775,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 37,
+      "lastConfirmedStock": 36,
       "zeroDays": 0
     },
     "2096631923969130498": {
@@ -788,7 +788,7 @@
     },
     "2096636345457606657": {
       "archived": false,
-      "checkState": "in_stock",
+      "checkState": "unknown",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 200,
@@ -796,7 +796,7 @@
     },
     "2096650668951240706": {
       "archived": false,
-      "checkState": "in_stock",
+      "checkState": "unknown",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 460,
@@ -876,7 +876,7 @@
     },
     "2097148223601008642": {
       "archived": false,
-      "checkState": "in_stock",
+      "checkState": "unknown",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 460,
@@ -884,7 +884,7 @@
     },
     "2097149723576393729": {
       "archived": false,
-      "checkState": "in_stock",
+      "checkState": "unknown",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 216,
@@ -900,15 +900,15 @@
     },
     "2100020215538368513": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-14",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 74,
       "zeroDays": 0
     },
     "2100060197753835521": {
       "archived": false,
-      "checkState": "in_stock",
+      "checkState": "unknown",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 101,
@@ -924,7 +924,7 @@
     },
     "2100541805733785601": {
       "archived": false,
-      "checkState": "in_stock",
+      "checkState": "unknown",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 62,
@@ -932,25 +932,25 @@
     },
     "2102729022634164226": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-13",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 181516,
       "zeroDays": 0
     },
     "2102729802804068354": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
-      "lastConfirmedStock": 8771,
+      "lastConfirmedAt": "2026-12-16",
+      "lastConfirmedStock": 8770,
       "zeroDays": 0
     },
     "2102736546674475010": {
       "archived": false,
-      "checkState": "unknown",
+      "checkState": "in_stock",
       "lastCheck": "2026-12-16",
-      "lastConfirmedAt": "2026-12-15",
+      "lastConfirmedAt": "2026-12-16",
       "lastConfirmedStock": 1281,
       "zeroDays": 0
     },
@@ -959,7 +959,7 @@
       "checkState": "in_stock",
       "lastCheck": "2026-12-16",
       "lastConfirmedAt": "2026-12-16",
-      "lastConfirmedStock": 4033,
+      "lastConfirmedStock": 4029,
       "zeroDays": 0
     }
   },
