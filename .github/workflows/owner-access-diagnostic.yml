@@ -61,3 +61,5 @@ jobs:
               print("Dedicated Access credential: application listing authorized")
               print("Target owner Access application:", "candidate found" if any(covers(a) for a in apps) else "no candidate found on first page")
           PY
+
+# Repeat permission check
