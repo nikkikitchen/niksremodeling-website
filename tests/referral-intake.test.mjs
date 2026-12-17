@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import {validateEnquiry,saveEnquiry} from '../functions/_lib/referral-intake.js';
-import {onRequestPost} from '../functions/api/referral-intake.js';
+import {onRequestGet,onRequestPost} from '../functions/api/referral-intake.js';
 const sample=()=>({requestKey:crypto.randomUUID(),name:'TEST Owner',phone:'555-010-0100',town:'Heflin',zip:'36264',details:'TEST repair request',contactConsent:true,sharingConsent:false});
 function database(){
  const sqlite=new DatabaseSync(':memory:');
@@ -41,4 +41,29 @@ test('rollback if notice storage fails',async()=>{
 test('public intake disabled unless explicitly enabled',async()=>{
  const response=await onRequestPost({request:new Request('https://example.test/api/referral-intake',{method:'POST'}),env:{}});
  assert.equal(response.status,503);
+});
+
+test('direct quote HTTP receipt requires enabled intake, same origin and valid consent',async()=>{
+ const {sqlite,db}=database();
+ try{
+  const env={REFERRAL_INTAKE_ENABLED:'true',BUSINESS_DB:db};
+  assert.equal((await onRequestGet({env})).headers.get('Cache-Control'),'no-store');
+  assert.deepEqual(await (await onRequestGet({env})).json(),{enabled:true});
+  assert.deepEqual(await (await onRequestGet({env:{}})).json(),{enabled:false});
+  const sampleData=sample();
+  const request=(data,origin='https://example.test')=>new Request('https://example.test/api/referral-intake',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(data)});
+  assert.equal((await onRequestPost({request:request(sampleData,'https://other.test'),env})).status,403);
+  assert.equal((await onRequestPost({request:request({...sampleData,contactConsent:false}),env})).status,400);
+  assert.equal(sqlite.prepare('SELECT count(*) AS n FROM referral_enquiries').get().n,0);
+  const first=await onRequestPost({request:request(sampleData),env});
+  assert.equal(first.status,201);
+  const receipt=await first.json();
+  assert.ok(receipt.reference);
+  const retry=await onRequestPost({request:request(sampleData),env});
+  assert.equal(retry.status,201);
+  assert.equal((await retry.json()).reference,receipt.reference);
+  assert.equal(sqlite.prepare('SELECT count(*) AS n FROM referral_enquiries').get().n,1);
+  assert.equal(sqlite.prepare('SELECT count(*) AS n FROM referral_owner_notices').get().n,1);
+  assert.equal(sqlite.prepare('SELECT sharing_consent FROM referral_enquiries').get().sharing_consent,0);
+ }finally{sqlite.close();}
 });
