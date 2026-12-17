@@ -1738,7 +1738,8 @@ function mountDirectQuote(){
  const form=document.getElementById('nr-quick-quote-form');
  if(!form)return;
  form.querySelector('#nr-quote-remove-estimate').addEventListener('click',()=>{form._estimateText='';form.querySelector('#nr-quote-estimate-text').textContent='';form.querySelector('#nr-quote-estimate').hidden=true;});
- fetch('/api/referral-intake',{cache:'no-store',headers:{Accept:'application/json'}})
+ if(typeof globalThis.fetch!=='function'){form.querySelector('#nr-quick-quote-status').textContent='Online requests are not available in this browser. Please call 678-231-4377.';return;}
+ globalThis.fetch('/api/referral-intake',{cache:'no-store',headers:{Accept:'application/json'}})
   .then(response=>response.ok?response.json():null)
   .then(data=>{
    if(data?.enabled!==true){form.querySelector('#nr-quick-quote-status').textContent='Online requests are not available yet. Please call 678-231-4377.';return;}
