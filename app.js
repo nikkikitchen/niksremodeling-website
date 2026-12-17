@@ -1335,6 +1335,9 @@ function renderCart(){
   location.assign('/payment.html#cart');
  });
  updateCartCount();initCartShippingQuote(c);initCartTaxPreview();initCartSecureCheckout(c);initCartSchedulingRequest(c);
+ mountDirectQuote();
+ const reviewButton=document.getElementById('project-checkout-button');
+ if(reviewButton){const requestButton=document.createElement('button');requestButton.type='button';requestButton.className='btn outline';requestButton.textContent='Send Estimate for Review';requestButton.addEventListener('click',()=>openCartQuoteReview(visible.map(({item})=>item)));reviewButton.insertAdjacentElement('afterend',requestButton);}
 }
 function removeCart(i){
  const c=getCart();if(!Number.isInteger(i)||i<0||i>=c.length)return;
@@ -1720,3 +1723,70 @@ function repriceRemovalGroups(cart){
 
 // The shared managed catalog supplies new product placements without a site deployment.
 document.addEventListener('DOMContentLoaded',()=>{import('/catalog-client.js?v='+encodeURIComponent(retailAssetVersion)).catch(()=>{});});
+
+/* Direct quote intake: private storage and confirmed receipt only after server acknowledgement. */
+function quickQuoteMarkup(){
+ return '<section class="wrap nr-quick-quote" aria-label="Get a quote" style="margin:12px auto;max-width:1180px"><details id="nr-quick-quote"><summary class="btn primary" style="display:flex!important;flex:0 0 auto!important;width:168px!important;min-width:0!important;max-width:100%!important;margin:0 auto!important;min-height:44px;list-style:none;box-sizing:border-box;justify-content:center;text-align:center">Request a Quote</summary><form id="nr-quick-quote-form" style="padding:16px;border:1px solid #dfe5ea;border-radius:8px;margin-top:8px"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px"><label>Your name<input name="name" autocomplete="name" required maxlength="90" style="display:block;width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #aebccc;border-radius:5px"></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required maxlength="25" style="display:block;width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #aebccc;border-radius:5px"></label><label>Email (optional, for emailed quotes)<input name="email" type="email" autocomplete="email" maxlength="254" style="display:block;width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #aebccc;border-radius:5px"></label><label>Town<input name="town" autocomplete="address-level2" required maxlength="90" style="display:block;width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #aebccc;border-radius:5px"></label><label>What you need<textarea name="work" required maxlength="2000" rows="3" style="display:block;width:100%;min-width:0;padding:8px;border:1px solid #aebccc;border-radius:5px;font:inherit"></textarea></label></div><div id="nr-quote-estimate" hidden><h3>Your preliminary estimate</h3><p>This is an unverified website estimate, not a final quote or invoice. Final pricing requires review of scope, measurements, site conditions, materials, availability, delivery and applicable taxes.</p><pre id="nr-quote-estimate-text" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit"></pre><button type="button" class="btn outline" id="nr-quote-remove-estimate">Remove estimate from request</button></div><p>We aim to return inquiries within one business day.</p><div id="nr-direct-consent" style="display:none;margin:12px 0"><label><input type="checkbox" name="contactConsent"> I agree that Nik’s Remodeling may contact me about this request.</label><p>We will not share this request with other contractors without your permission.</p></div><div style="display:flex;flex-wrap:wrap;gap:10px"><button id="nr-direct-submit" class="btn primary" type="submit" value="direct" style="display:none">Submit Request</button><a class="btn outline" href="tel:+16782314377">Call us</a></div><p id="nr-quick-quote-status" role="status" aria-live="polite">Checking online request availability. You can also call 678-231-4377.</p></form></details></section>';
+}
+function mountDirectQuote(){
+ // Mount after shared page rendering and cart rerenders.
+ if(document.querySelector('.nr-quick-quote'))return;
+ const main=document.querySelector('main');
+ const nav=document.querySelector('nav.nav');
+ if(main)main.insertAdjacentHTML('afterbegin',quickQuoteMarkup());
+ else if(nav)nav.insertAdjacentHTML('afterend',quickQuoteMarkup());
+ const form=document.getElementById('nr-quick-quote-form');
+ if(!form)return;
+ form.querySelector('#nr-quote-remove-estimate').addEventListener('click',()=>{form._estimateText='';form.querySelector('#nr-quote-estimate-text').textContent='';form.querySelector('#nr-quote-estimate').hidden=true;});
+ if(typeof globalThis.fetch!=='function'){form.querySelector('#nr-quick-quote-status').textContent='Online requests are not available in this browser. Please call 678-231-4377.';return;}
+ globalThis.fetch('/api/referral-intake',{cache:'no-store',headers:{Accept:'application/json'}})
+  .then(response=>response.ok?response.json():null)
+  .then(data=>{
+   if(data?.enabled!==true){form.querySelector('#nr-quick-quote-status').textContent='Online requests are not available yet. Please call 678-231-4377.';return;}
+   form.querySelector('#nr-direct-consent').style.display='block';
+   form.querySelector('#nr-direct-submit').style.display='inline-flex';
+   form.querySelector('#nr-quick-quote-status').textContent='Submit your request directly to Nik’s Remodeling. No email app needed.';
+  }).catch(()=>{form.querySelector('#nr-quick-quote-status').textContent='Online requests are not available yet. Please call 678-231-4377.';});
+}
+document.addEventListener('DOMContentLoaded',mountDirectQuote);
+document.addEventListener('submit',async event=>{
+ const form=event.target;
+ if(form.id!=='nr-quick-quote-form')return;
+ event.preventDefault();if(!form.reportValidity())return;
+ const fields=new FormData(form);
+ const status=form.querySelector('#nr-quick-quote-status');
+ if(event.submitter?.value==='direct'&&!event.submitter.disabled){
+  if(form.dataset.sending==='true')return;
+  if(!fields.get('contactConsent')){status.textContent='Please confirm that we may contact you about your project.';return;}
+  const details=[String(fields.get('work')||'').trim(),form._estimateText?'CUSTOMER WEBSITE ESTIMATE (unverified):\n'+form._estimateText:''].filter(Boolean).join('\n\n');
+  if(details.length>3000){status.textContent='Your estimate and notes exceed the current request limit. Shorten the notes or call us; no estimate has been submitted.';return;}
+  const data={name:String(fields.get('name')||'').trim(),phone:String(fields.get('phone')||'').trim(),email:String(fields.get('email')||'').trim(),town:String(fields.get('town')||'').trim(),details,contactConsent:true,sharingConsent:false};
+  const fingerprint=JSON.stringify(data);
+  if(form._quoteFingerprint!==fingerprint||!form._quoteKey){if(!globalThis.crypto?.randomUUID){status.textContent='Please use a secure browser or call 678-231-4377.';return;}form._quoteFingerprint=fingerprint;form._quoteKey=crypto.randomUUID();}
+  const button=event.submitter;
+  form.dataset.sending='true';button.disabled=true;status.textContent='Submitting your request…';
+  try{
+   const response=await fetch('/api/referral-intake',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,requestKey:form._quoteKey})});
+   const result=await response.json().catch(()=>null);
+   if(response.status!==201||typeof result?.reference!=='string'||!result.reference)throw new Error('not confirmed');
+   status.textContent='Your request has been received for review. Reference: '+result.reference+'. No appointment is confirmed.';
+   form.reset();delete form._quoteKey;delete form._quoteFingerprint;form._estimateText='';form.querySelector('#nr-quote-estimate-text').textContent='';form.querySelector('#nr-quote-estimate').hidden=true;
+  }catch(error){status.textContent='We could not confirm receipt. Please try again with the same details or call 678-231-4377.';}
+  finally{form.dataset.sending='false';button.disabled=false;}
+  return;
+ }
+ status.textContent='Please use Submit Request when available or call 678-231-4377.';
+});
+
+function openCartQuoteReview(items){
+ mountDirectQuote();
+ const form=document.getElementById('nr-quick-quote-form'),panel=document.getElementById('nr-quick-quote');
+ if(!form||!panel)return;
+ const total=document.getElementById('cart-combined-project-total')?.textContent?.trim()||'Not available';
+ const lines=items.map(item=>String(item.name||'Project')+' · Qty '+(Number(item.qty)||1)+(packageMeasurementSummary(item)?' · '+packageMeasurementSummary(item):'')+(item.productId?' · Product '+item.productId+' · Variant '+(item.variantId||'pending')+' · SKU '+(item.sku||'pending'):'')+(Array.isArray(item.scope)&&item.scope.length?' · Scope: '+item.scope.join(', '):''));
+ form._estimateText=['Displayed website estimate: '+total+' (preliminary; not verified).',...lines].join('\n');
+ form.querySelector('#nr-quote-estimate-text').textContent=form._estimateText;
+ form.querySelector('#nr-quote-estimate').hidden=false;
+ if(!form.elements.work.value.trim())form.elements.work.value='Please review my website estimate and confirm pricing.';
+ panel.open=true;panel.scrollIntoView({block:'start',behavior:'smooth'});form.elements.name.focus({preventScroll:true});
+}
