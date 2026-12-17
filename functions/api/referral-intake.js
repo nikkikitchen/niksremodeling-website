@@ -1,5 +1,9 @@
 import {IntakeError,saveEnquiry} from '../_lib/referral-intake.js';
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
+export function onRequestGet({env}){
+ // Advertise direct intake only when the release flag and private database binding are present.
+ return json({enabled:env.REFERRAL_INTAKE_ENABLED==='true'&&!!env.BUSINESS_DB});
+}
 export async function onRequestPost({request,env}){
  // Keep disabled until preview verification, database migration, abuse controls and notification delivery are ready.
  if(env.REFERRAL_INTAKE_ENABLED!=='true'||!env.BUSINESS_DB)return json({error:'Online requests are not available yet. Please call 678-231-4377.'},503);
