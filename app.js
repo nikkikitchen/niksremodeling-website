@@ -1724,7 +1724,7 @@ document.addEventListener('DOMContentLoaded',()=>{import('/catalog-client.js?v='
 
 /* Quick quote: customer-controlled email/text drafts, no false receipt or booking. */
 function quickQuoteMarkup(){
- return '<section class="wrap nr-quick-quote" aria-label="Get a quote" style="margin:12px auto;max-width:1180px"><details id="nr-quick-quote"><summary class="btn primary" style="display:flex!important;flex:0 0 auto!important;width:152px!important;min-width:0!important;max-width:100%!important;margin:0 auto!important;min-height:44px;list-style:none;box-sizing:border-box;justify-content:center;text-align:center">Get a Quote</summary><form id="nr-quick-quote-form" style="padding:16px;border:1px solid #dfe5ea;border-radius:8px;margin-top:8px"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px"><label>Your name<input name="name" autocomplete="name" required maxlength="90" style="display:block;width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #aebccc;border-radius:5px"></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required maxlength="25" style="display:block;width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #aebccc;border-radius:5px"></label><label>Town<input name="town" autocomplete="address-level2" required maxlength="90" style="display:block;width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #aebccc;border-radius:5px"></label><label>What you need<textarea name="work" required maxlength="2000" rows="3" style="display:block;width:100%;min-width:0;padding:8px;border:1px solid #aebccc;border-radius:5px;font:inherit"></textarea></label></div><p>Optional: attach project photos in your email or text before sending. We aim to return inquiries within one business day.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn primary" type="submit" value="email">Prepare email</button><button class="btn outline" type="submit" value="sms">Prepare text</button></div><p id="nr-quick-quote-status" role="status" aria-live="polite">Send the prepared message from your email or texting app to complete your request.</p></form></details></section>';
+ return '<section class="wrap nr-quick-quote" aria-label="Get a quote" style="margin:12px auto;max-width:1180px"><details id="nr-quick-quote"><summary class="btn primary" style="display:flex!important;flex:0 0 auto!important;width:152px!important;min-width:0!important;max-width:100%!important;margin:0 auto!important;min-height:44px;list-style:none;box-sizing:border-box;justify-content:center;text-align:center">Get a Quote</summary><form id="nr-quick-quote-form" style="padding:16px;border:1px solid #dfe5ea;border-radius:8px;margin-top:8px"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px"><label>Your name<input name="name" autocomplete="name" required maxlength="90" style="display:block;width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #aebccc;border-radius:5px"></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required maxlength="25" style="display:block;width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #aebccc;border-radius:5px"></label><label>Town<input name="town" autocomplete="address-level2" required maxlength="90" style="display:block;width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #aebccc;border-radius:5px"></label><label>What you need<textarea name="work" required maxlength="2000" rows="3" style="display:block;width:100%;min-width:0;padding:8px;border:1px solid #aebccc;border-radius:5px;font:inherit"></textarea></label></div><p>Optional: attach project photos in your email or text before sending. We aim to return inquiries within one business day.</p><div id="nr-direct-consent" style="display:none;margin:12px 0"><label><input type="checkbox" name="contactConsent"> I agree that Nik’s Remodeling may contact me about this request.</label><p>We will not share this request with other contractors without your permission.</p></div><div style="display:flex;flex-wrap:wrap;gap:10px"><button id="nr-direct-submit" class="btn primary" type="submit" value="direct" style="display:none">Submit Request</button><button class="btn primary" type="submit" value="email">Prepare email</button><button class="btn outline" type="submit" value="sms">Prepare text</button><a class="btn outline" href="tel:+16782314377">Call us</a></div><p id="nr-quick-quote-status" role="status" aria-live="polite">Send the prepared message from your email or texting app to complete your request.</p></form></details></section>';
 }
 document.addEventListener('DOMContentLoaded',()=>{
  // The homepage has static navigation; other shared pages render header().
@@ -1733,16 +1733,45 @@ document.addEventListener('DOMContentLoaded',()=>{
  const nav=document.querySelector('nav.nav');
  if(main)main.insertAdjacentHTML('afterbegin',quickQuoteMarkup());
  else if(nav)nav.insertAdjacentHTML('afterend',quickQuoteMarkup());
+ const form=document.getElementById('nr-quick-quote-form');
+ if(!form)return;
+ fetch('/api/referral-intake',{cache:'no-store',headers:{Accept:'application/json'}})
+  .then(response=>response.ok?response.json():null)
+  .then(data=>{
+   if(data?.enabled!==true)return;
+   form.querySelector('#nr-direct-consent').style.display='block';
+   form.querySelector('#nr-direct-submit').style.display='inline-flex';
+   form.querySelectorAll('button[value="email"],button[value="sms"]').forEach(button=>{button.style.display='none';button.disabled=true;});
+   form.querySelector('#nr-quick-quote-status').textContent='Submit your request directly to Nik’s Remodeling. No email app needed.';
+  }).catch(()=>{});
 });
-document.addEventListener('submit',event=>{
+document.addEventListener('submit',async event=>{
  const form=event.target;
  if(form.id!=='nr-quick-quote-form')return;
  event.preventDefault();if(!form.reportValidity())return;
  const fields=new FormData(form);
  const message=['Quote request','Name: '+fields.get('name'),'Phone: '+fields.get('phone'),'Town: '+fields.get('town'),'Project: '+fields.get('work')].join('\n');
  const status=form.querySelector('#nr-quick-quote-status');
+ if(event.submitter?.value==='direct'){
+  if(form.dataset.sending==='true')return;
+  if(!fields.get('contactConsent')){status.textContent='Please confirm that we may contact you about your project.';return;}
+  const data={name:String(fields.get('name')||'').trim(),phone:String(fields.get('phone')||'').trim(),town:String(fields.get('town')||'').trim(),details:String(fields.get('work')||'').trim(),contactConsent:true,sharingConsent:false};
+  const fingerprint=JSON.stringify(data);
+  if(form._quoteFingerprint!==fingerprint||!form._quoteKey){form._quoteFingerprint=fingerprint;form._quoteKey=crypto.randomUUID();}
+  const button=event.submitter;
+  form.dataset.sending='true';button.disabled=true;status.textContent='Submitting your request…';
+  try{
+   const response=await fetch('/api/referral-intake',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,requestKey:form._quoteKey})});
+   const result=await response.json().catch(()=>null);
+   if(response.status!==201||typeof result?.reference!=='string'||!result.reference)throw new Error('not confirmed');
+   status.textContent='Your request has been received for review. Reference: '+result.reference+'. No appointment is confirmed.';
+   form.reset();delete form._quoteKey;delete form._quoteFingerprint;
+  }catch(error){status.textContent='We could not confirm receipt. Please try again with the same details or call 678-231-4377.';}
+  finally{form.dataset.sending='false';button.disabled=false;}
+  return;
+ }
  const textMode=event.submitter?.value==='sms';
  status.textContent='Your message is prepared. Please send it in your '+(textMode?'texting':'email')+' app; this website has not submitted it automatically.';
  if(textMode)location.href='sms:+16782314377?body='+encodeURIComponent(message);
- else location.href='mailto:contact@niksremodeling.com?subject='+encodeURIComponent('New quote request')+'&body='+encodeURIComponent(message);
+ else location.href='mailto:niksremodeling@gmail.com?subject='+encodeURIComponent('New quote request')+'&body='+encodeURIComponent(message);
 });
