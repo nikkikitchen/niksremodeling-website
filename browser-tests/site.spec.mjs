@@ -128,3 +128,28 @@ test('home page keeps the simplified introduction and project gallery readable',
   expect(Math.abs(first.y-second.y)).toBeLessThan(2);expect(second.x).toBeGreaterThan(first.x);
  }
 });
+
+
+test('Beyond the Roof is reachable from the homepage and shared headers on every screen',async({page},info)=>{
+ const mobile=!['desktop','firefox'].includes(info.project.name);
+ for(const pathname of ['/','/shopping.html','/about-niks.html','/installation.html']){
+  await page.goto(pathname);
+  if(mobile){
+   const link=page.locator('nav.nav .mobile-top-nav > a.beyond-roof-link');
+   await expect(link).toHaveCount(1);
+   await expect(link).toBeVisible();
+   await expect(link).toHaveAttribute('href','/beyond-the-roof.html');
+   const bounds=await link.boundingBox();
+   expect(bounds.height).toBeGreaterThanOrEqual(44);
+   expect(bounds.width).toBeGreaterThan(page.viewportSize().width*0.9);
+   await expect(page.locator('nav.nav .mobile-top-nav > .review-link')).toBeVisible();
+   await link.click();
+  }else{
+   const toggle=page.locator('nav.nav .simple-nav [aria-controls="beyond-roof-menu"]');
+   await expect(toggle).toBeVisible();await toggle.click();
+   await page.locator('#beyond-roof-menu a[href="/beyond-the-roof.html"]').click();
+  }
+  await expect(page).toHaveURL(/\/beyond-the-roof\.html$/);
+  await expect(page.locator('main h1')).toHaveText('Beyond the Roof');
+ }
+});
