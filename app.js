@@ -1459,6 +1459,9 @@ function addBeyondRoofNavigation(){
 }
 
 function initNavMenus(){
+ // Page-specific renderers may replace the entire header after DOMContentLoaded.
+ // Restore the desktop Beyond the Roof menu before binding the new navigation.
+ addBeyondRoofNavigation();
  const cabinetMenu=document.querySelector('.nav-main[href="/cabinets.html"]')?.closest('.nav-menu')?.querySelector('.nav-dropdown');
  if(cabinetMenu&&!cabinetMenu.dataset.workOptions){cabinetMenu.dataset.workOptions='1';const heading=document.createElement('span');heading.className='nav-group-label';heading.textContent='Cabinet Work';cabinetMenu.append(heading);CABINET_WORK_OPTIONS.forEach(option=>{const link=document.createElement('a');link.textContent=option.label;link.href='/calculators.html?material=refinish&cabinetOptions='+option.key;cabinetMenu.append(link)});}
  const closeMenus=()=>document.querySelectorAll('.nav-menu.open').forEach(menu=>{
@@ -1501,7 +1504,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const menu=toggle.closest('.nav-menu');
  if(menu){menu.classList.add('open');toggle.setAttribute('aria-expanded','true');toggle.scrollIntoView({block:'nearest'});}
 });
-document.addEventListener('DOMContentLoaded',()=>{const page=document.body.dataset.page;if(PAGES[page])renderCategory(page);else if(page==='calculators')renderCalculators();else if(page==='cart')renderCart();else if(page==='project')renderProject();else if(page==='material-detail')renderMaterialDetail();else updateCartCount();renderCartReminder();addBeyondRoofNavigation();initNavMenus();
+document.addEventListener('DOMContentLoaded',()=>{const page=document.body.dataset.page;if(PAGES[page])renderCategory(page);else if(page==='calculators')renderCalculators();else if(page==='cart')renderCart();else if(page==='project')renderProject();else if(page==='material-detail')renderMaterialDetail();else updateCartCount();renderCartReminder();initNavMenus();
  if(['materials','material-detail','calculators','material-prices'].includes(page)){
   const script=document.createElement('script');
   script.src='/material-prices.js?v='+encodeURIComponent(retailAssetVersion);
