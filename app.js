@@ -1440,9 +1440,20 @@ function addBeyondRoofNavigation(){
   const cart=nav.querySelector(':scope > .review-link');
   if(cart)cart.before(menu);else nav.append(menu);
  }
- // Keep a direct, always-readable link on phones, including legacy header markup.
+ // Keep the five shopping tabs intact. Put two compact, separate controls below them.
  const mobileNav=document.querySelector('nav.nav .mobile-top-nav');
- if(mobileNav&&!mobileNav.querySelector('.beyond-roof-link'))mobileNav.insertAdjacentHTML('beforeend','<a class="beyond-roof-link" href="/beyond-the-roof.html"><span class="nav-icon" aria-hidden="true">🌤️</span> Beyond the Roof</a>');
+ if(mobileNav&&!mobileNav.querySelector('.nr-mobile-secondary-actions')){
+  const actions=document.createElement('div');actions.className='nr-mobile-secondary-actions';
+  actions.innerHTML='<a class="nr-quote-link" href="/contact.html#quote">Get a Quote</a>';
+  let beyond=mobileNav.querySelector('.beyond-roof-link');
+  if(!beyond){beyond=document.createElement('a');beyond.className='beyond-roof-link';beyond.href='/beyond-the-roof.html';beyond.innerHTML='<span class="nav-icon" aria-hidden="true">🌤️</span> Beyond the Roof';}
+  actions.append(beyond);mobileNav.append(actions);
+ }
+ const mainNav=document.querySelector('nav.nav');
+ if(mainNav&&!mainNav.querySelector('.nr-desktop-quote')){
+  const actions=document.createElement('div');actions.className='nr-desktop-quote';
+  actions.innerHTML='<a class="nr-quote-link" href="/contact.html#quote">Get a Quote</a>';mainNav.append(actions);
+ }
  const companyFooter=document.querySelector('.footer .footgrid > div:first-child');
  if(companyFooter&&!companyFooter.querySelector('.btr-footer-link')){
   const a=document.createElement('a');a.href='/beyond-the-roof.html';a.className='btr-footer-link';a.textContent='Beyond the Roof';
@@ -1453,7 +1464,11 @@ function addBeyondRoofNavigation(){
   const style=document.createElement('style');style.id='btr-nav-style';
   style.textContent='nav.nav>.wrap.simple-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}'+
    'nav.nav .wrap.simple-nav>.beyond-roof-menu>.nav-toggle{font-size:clamp(11px,1.1vw,14px)!important;line-height:1.2!important;white-space:normal!important}'+
-   '.btr-footer-link{display:block;margin-top:14px;font-weight:700}';
+   '.btr-footer-link{display:block;margin-top:14px;font-weight:700}'+
+   'nav.nav .nr-desktop-quote{display:flex;justify-content:center;padding:6px 12px 8px}'+
+   'nav.nav .nr-mobile-secondary-actions{display:none!important}'+
+   'nav.nav .nr-quote-link{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border:1px solid #073c70;border-radius:6px;background:#073c70;color:#fff!important;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}'+
+   '@media(max-width:820px){nav.nav .nr-desktop-quote{display:none!important}nav.nav .mobile-top-nav>.nr-mobile-secondary-actions{grid-column:1/-1!important;grid-row:2!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:6px 4px 8px!important;background:transparent!important;border:0!important;height:auto!important}nav.nav .nr-mobile-secondary-actions>a{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;width:auto!important;max-width:100%!important;min-width:0!important;padding:8px 12px!important;border-radius:6px!important;font-size:13px!important;line-height:1.25!important;text-align:center!important;white-space:normal!important;box-sizing:border-box!important;text-decoration:none!important}nav.nav .nr-mobile-secondary-actions>a.beyond-roof-link{background:#fff!important;border:1px solid #c8d6e4!important;color:#073c70!important;gap:3px!important}}';
   document.head.append(style);
  }
 }
