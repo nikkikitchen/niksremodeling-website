@@ -130,18 +130,31 @@ test('home page keeps the simplified introduction and project gallery readable',
 });
 
 
-test('Beyond the Roof is reachable from the homepage and shared headers on every screen',async({page},info)=>{
+test('Get a Quote and Beyond the Roof remain visible and separate on every screen',async({page},info)=>{
  const mobile=!['desktop','firefox'].includes(info.project.name);
  for(const pathname of ['/','/shopping.html','/about-niks.html','/installation.html']){
   await page.goto(pathname);
+  const quote=page.locator(mobile?'nav.nav .nr-mobile-secondary-actions > a.nr-quote-link':'nav.nav .nr-desktop-quote > a.nr-quote-link');
+  await expect(quote).toBeVisible();
+  await expect(quote).toHaveText('Get a Quote');
+  await expect(quote).toHaveAttribute('href','/contact.html#quote');
+  expect((await quote.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await quote.click();
+  await expect(page).toHaveURL(/\/contact\.html#quote$/);
+  await expect(page.locator('main h1')).toHaveText('Get a Quote');
+  await expect(page.getByText('niksremodeling@gmail.com',{exact:true})).toBeVisible();
+  await page.goto(pathname);
   if(mobile){
-   const link=page.locator('nav.nav .mobile-top-nav > a.beyond-roof-link');
+   const link=page.locator('nav.nav .nr-mobile-secondary-actions > a.beyond-roof-link');
    await expect(link).toHaveCount(1);
    await expect(link).toBeVisible();
    await expect(link).toHaveAttribute('href','/beyond-the-roof.html');
    const bounds=await link.boundingBox();
    expect(bounds.height).toBeGreaterThanOrEqual(44);
-   expect(bounds.width).toBeGreaterThan(page.viewportSize().width*0.9);
+   expect(bounds.width).toBeLessThan(page.viewportSize().width*0.65);
+   const quoteBounds=await quote.boundingBox();
+   expect(bounds.x).toBeGreaterThanOrEqual(quoteBounds.x+quoteBounds.width-1);
+   expect(Math.abs(bounds.y-quoteBounds.y)).toBeLessThan(3);
    await expect(page.locator('nav.nav .mobile-top-nav > .review-link')).toBeVisible();
    await link.click();
   }else{
