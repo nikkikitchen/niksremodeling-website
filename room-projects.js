@@ -214,8 +214,8 @@ function buildProjectDropdowns(){
     css=document.createElement('style');css.id='expanded-projects-menu-style';
     css.textContent=[
       '#projects-menu.projects-mega,#mobile-projects-menu.projects-mega{box-sizing:border-box;min-width:240px;max-width:calc(100vw - 20px);max-height:min(68vh,620px)!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;padding:5px;z-index:120}',
-      '#projects-menu.projects-mega>a.project-category-link,#mobile-projects-menu.projects-mega>a.project-category-link{display:block!important;color:#0b5aa6!important;font-weight:800!important;text-decoration:underline!important;text-underline-offset:3px;padding:11px 14px!important;line-height:1.35;border-radius:6px;white-space:normal}',
-      '.projects-mega>a.project-category-link:hover,.projects-mega>a.project-category-link:focus-visible{background:#e8f1fa!important;color:#073c70!important}',
+      '#projects-menu.projects-mega>a.project-category-link,#mobile-projects-menu.projects-mega>a.project-category-link,#projects-menu.projects-mega>a.project-service-link,#mobile-projects-menu.projects-mega>a.project-service-link{display:block!important;color:#0b5aa6!important;font-weight:800!important;text-decoration:underline!important;text-underline-offset:3px;padding:11px 14px!important;line-height:1.35;border-radius:6px;white-space:normal}',
+      '.projects-mega>a.project-category-link:hover,.projects-mega>a.project-category-link:focus-visible,.projects-mega>a.project-service-link:hover,.projects-mega>a.project-service-link:focus-visible{background:#e8f1fa!important;color:#073c70!important}',
       '@media(max-width:820px){nav.nav .mobile-top-nav #mobile-projects-menu.projects-mega{position:fixed!important;left:10px!important;right:10px!important;width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;max-height:65vh!important}}'
     ].join('');
     document.head.append(css);
@@ -230,6 +230,12 @@ function buildProjectDropdowns(){
       link.textContent=label;
       menu.append(link);
     }
+    const cleaningLink=document.createElement('a');
+    cleaningLink.className='project-service-link';
+    cleaningLink.href='/cleaning.html';
+    cleaningLink.textContent='Spring Cleaning — Any Time of Year';
+    const themedLink=menu.querySelector('a[href="/project.html?project=themed-rooms"]');
+    menu.insertBefore(cleaningLink,themedLink);
     menu.dataset.projectMenuReady='true';
   }
 }
