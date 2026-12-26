@@ -104,3 +104,22 @@ test('Room Additions opens four project types before site-specific quotes',async
  try{assert.match(selected.window.document.querySelector('main')?.textContent||'',/In-person quote required/);}
  finally{selected.window.close()}
 });
+
+test('Year-round cleaning is discoverable under Projects and routes to quote-only packages',async()=>{
+ const dom=await load();
+ try{
+  for(const id of ['projects-menu','mobile-projects-menu'])assert.ok(dom.window.document.querySelector('#'+id+' a[href="/cleaning.html"]'));
+  assert.ok(dom.window.document.querySelector('#projects a[href="/cleaning.html"]'));
+ }finally{dom.window.close();}
+ const page=new JSDOM(read('cleaning.html'));
+ try{
+  assert.deepEqual([...page.window.document.querySelectorAll('.nr-clean-card h2')].map(x=>x.textContent),['Light Touch-Up','Basic Clean','Deep Clean']);
+  const links=[...page.window.document.querySelectorAll('.nr-clean-card a')].map(x=>x.getAttribute('href'));
+  assert.deepEqual(links,['/installation.html#labor-task-cleaning-light','/installation.html#labor-task-cleaning-basic','/installation.html#labor-task-cleaning-deep']);
+  for(const id of ['cleaning-light','cleaning-basic','cleaning-deep']){
+   const source=read('installation.html');
+   assert.ok(source.includes('"id":"'+id+'"'));
+   assert.match(source,new RegExp('"id":"'+id+'","label":"[^"]+","price":null,"unit":"visit","status":"pending"'));
+  }
+ }finally{page.window.close();}
+});
