@@ -222,7 +222,13 @@ catalog.push({id:'kitchen',label:'Kitchens',intro:'Kitchen plumbing, countertops
  kitchen('Install quartz countertop',null)
  ]}}
 ]});
-const other=catalog.find(c=>c.id==='other');other.groups.push({id:'approved-support',label:'Delivery, placement & demolition',actions:{Services:[{id:'approved-demolition',label:'Demolition labor',price:75,status:'approved',unit:'hours',note:'$150 minimum trip charge, shared with other services.'},{id:'approved-placement',label:'Delivery and placement — starting at',price:150,status:'approved',unit:'delivery',note:'Heavy or oversized items, stairs, and tight access require an in-person assessment. Your final price is confirmed before work begins.'}]}});
+const other=catalog.find(c=>c.id==='other');
+ other.groups.push({id:'housekeeping',label:'Housekeeping & cleaning',actions:{Cleaning:[
+ {"id":"cleaning-light","label":"Light Touch-Up","price":null,"unit":"visit","status":"pending","note":"A quick refresh for selected rooms or a generally tidy home. Exact rooms, tasks, condition and price confirmed before work."},
+ {"id":"cleaning-basic","label":"Basic Clean","price":null,"unit":"visit","status":"pending","note":"Routine housekeeping for an agreed set of rooms. Exact rooms, tasks, condition and price confirmed before work."},
+ {"id":"cleaning-deep","label":"Deep Clean","price":null,"unit":"visit","status":"pending","note":"A more thorough seasonal refresh for areas that need extra attention. Exact rooms, tasks, condition and price confirmed before work."}
+ ]}});
+ other.groups.push({id:'approved-support',label:'Delivery, placement & demolition',actions:{Services:[{id:'approved-demolition',label:'Demolition labor',price:75,status:'approved',unit:'hours',note:'$150 minimum trip charge, shared with other services.'},{id:'approved-placement',label:'Delivery and placement — starting at',price:150,status:'approved',unit:'delivery',note:'Heavy or oversized items, stairs, and tight access require an in-person assessment. Your final price is confirmed before work begins.'}]}});
 for(const g of other.groups)for(const tasks of Object.values(g.actions))for(const t of tasks)if(t.id==='furniture-delivery'){t.price=150;t.status='approved';t.label='Furniture / appliance delivery and placement — starting at';t.note='Heavy or oversized items, stairs, and tight access require an in-person assessment. Your final price is confirmed before work begins.';}
 // Owner-approved review, October 24. Drywall seam finishing deliberately unchanged.
 const approvedTask=(id,label,price,unit='cabinet',note='Labor only; materials and hardware separate.')=>({id,label,price,unit,note,status:'approved'});
