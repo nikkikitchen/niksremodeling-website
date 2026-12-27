@@ -233,9 +233,9 @@ function buildProjectDropdowns(){
     const cleaningLink=document.createElement('a');
     cleaningLink.className='project-service-link';
     cleaningLink.href='/cleaning.html';
-    cleaningLink.textContent='Spring Cleaning — Any Time of Year';
-    const themedLink=menu.querySelector('a[href="/project.html?project=themed-rooms"]');
-    menu.insertBefore(cleaningLink,themedLink);
+    cleaningLink.textContent='Cleaning';
+    const closetsLink=menu.querySelector('a[href="/project.html?project=closets-storage"]');
+    menu.insertBefore(cleaningLink,closetsLink);
     menu.dataset.projectMenuReady='true';
   }
 }
