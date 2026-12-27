@@ -14,6 +14,9 @@ test('click menus toggle, switch, ignore hovering, and close outside or on Escap
  await projects.click();await expect(projects).toHaveAttribute('aria-expanded','true');
  await expect(page.locator(`#${prefix}projects-menu a.project-category-link`)).toHaveCount(16);
  expect(await page.locator(`#${prefix}projects-menu a.project-category-link`).evaluateAll(links=>links.map(x=>new URL(x.href).searchParams.get('project')))).toEqual(ids);
+ const cleaning=page.locator(`#${prefix}projects-menu a[href="/cleaning.html"]`);
+ await expect(cleaning).toHaveText('Cleaning');
+ expect(await cleaning.evaluate(el=>[el.previousElementSibling.textContent,el.nextElementSibling.textContent])).toEqual(['Bedroom','Closets & Storage']);
  if(!mobile){await shopping.hover();await expect(projects).toHaveAttribute('aria-expanded','true');await expect(shopping).toHaveAttribute('aria-expanded','false');}
  await projects.click();await expect(projects).toHaveAttribute('aria-expanded','false');
  await projects.click();await shopping.click();await expect(projects).toHaveAttribute('aria-expanded','false');await expect(shopping).toHaveAttribute('aria-expanded','true');
@@ -171,7 +174,7 @@ test('Cleaning page fits the viewport with real cart counts and retains its quot
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>localStorage.setItem('nr-cart',JSON.stringify([{name:'Layout test fixture',type:'Service',qty:12,price:1}])));
  await page.goto('/cleaning.html');
- await expect(page.locator('main h1')).toHaveText('Spring Cleaning — Any Time of Year');
+ await expect(page.locator('main h1')).toHaveText('Cleaning');
  await expect(page.locator('.nr-clean-card')).toHaveCount(3);
  const quoteLinks=page.locator('.nr-clean-card a.btn');
  expect(await quoteLinks.evaluateAll(links=>links.map(a=>a.getAttribute('href')))).toEqual([
