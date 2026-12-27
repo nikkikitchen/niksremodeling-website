@@ -17,6 +17,9 @@ test('click menus toggle, switch, ignore hovering, and close outside or on Escap
  const cleaning=page.locator(`#${prefix}projects-menu a[href="/cleaning.html"]`);
  await expect(cleaning).toHaveText('Cleaning');
  expect(await cleaning.evaluate(el=>[el.previousElementSibling.textContent,el.nextElementSibling.textContent])).toEqual(['Bedroom','Closets & Storage']);
+ const security=page.locator(`#${prefix}projects-menu a[href="/security.html"]`);
+ await expect(security).toHaveText('Security');
+ expect(await security.evaluate(el=>[el.previousElementSibling.textContent,el.nextElementSibling.textContent])).toEqual(['Room Additions','Themed Rooms']);
  if(!mobile){await shopping.hover();await expect(projects).toHaveAttribute('aria-expanded','true');await expect(shopping).toHaveAttribute('aria-expanded','false');}
  await projects.click();await expect(projects).toHaveAttribute('aria-expanded','false');
  await projects.click();await shopping.click();await expect(projects).toHaveAttribute('aria-expanded','false');await expect(shopping).toHaveAttribute('aria-expanded','true');
@@ -171,6 +174,7 @@ test('Get a Quote and Beyond the Roof remain visible and separate on every scree
   await expect(teaser.getByRole('heading',{name:'Coming Soon: OcoeeCam'})).toBeVisible();
   await expect(teaser).toContainText('Camera sales and installation bookings are not available at this time.');
   await expect(teaser.locator('a,button')).toHaveCount(0);
+  expect(await teaser.evaluate(el=>!!(el.compareDocumentPosition(document.querySelector('.btr-grid'))&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   await expect(page.locator('.btr-grid .btr-card')).toHaveCount(4);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Beyond the Roof horizontal overflow').toBe(true);
  }
@@ -226,4 +230,19 @@ test('Cleaning package prices and recurring estimator are accurate, responsive, 
  await expect(task).toContainText('Scheduled Premium Cleaning — Monthly');
  await expect(task).toContainText('from $390 each');
  await expect(task.getByRole('button',{name:'Add for In-person Quote'})).toBeVisible();
+});
+
+test('Security project has four accessible quote-only services and camera teaser',async({page})=>{
+ await page.goto('/security.html');
+ await expect(page.locator('main h1')).toHaveText('Security');
+ const cards=page.locator('.nr-security-card');await expect(cards).toHaveCount(4);
+ const camera=page.locator('.nr-security-coming');
+ await expect(camera).toContainText('Camera sales and installation bookings are not available at this time.');
+ await expect(camera.getByRole('link')).toHaveAttribute('href','/beyond-the-roof.html#ocoee-cam-teaser');
+ expect(await camera.evaluate(el=>!!(el.compareDocumentPosition(document.querySelector('.nr-security-grid'))&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+ const links=cards.locator('a');
+ expect(await links.evaluateAll(a=>a.map(x=>x.getAttribute('href')))).toEqual(['door-locks','window-locks','door-reinforcement','lighting'].map(s=>'/installation.html#labor-task-security-'+s));
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1)).toBe(true);
+ await links.first().click();
+ await expect(page.locator('#labor-task-security-door-locks').getByRole('button',{name:'Add for In-person Quote'})).toBeVisible();
 });
