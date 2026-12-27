@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync, copyFileSync, cpSync, existsSyn
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { pageMetadata, applyPageMetadata, buildSitemap } from '../functions/_lib/page-seo.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = new URL('../dist/', import.meta.url);
@@ -228,8 +229,9 @@ for (const file of files) {
       if(!files.includes(asset))throw Error('Unpublished browser asset: '+file+' → '+asset);
       return prefix+'/'+asset+'?v='+commit.slice(0,12);
     });
-    writeFileSync(target, html);
+    writeFileSync(target, applyPageMetadata(html, pageMetadata[file === 'tools.html' ? 'products.html' : file]));
   }
+  if (file === 'sitemap.xml') writeFileSync(target, buildSitemap());
   hashes[file] = createHash('sha256').update(readFileSync(target)).digest('hex');
 }
 
