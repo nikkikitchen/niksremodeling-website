@@ -166,3 +166,26 @@ test('Get a Quote and Beyond the Roof remain visible and separate on every scree
   await expect(page.locator('main h1')).toHaveText('Beyond the Roof');
  }
 });
+
+test('Cleaning page fits the viewport with real cart counts and retains its quote links',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(()=>localStorage.setItem('nr-cart',JSON.stringify([{name:'Layout test fixture',type:'Service',qty:12,price:1}])));
+ await page.goto('/cleaning.html');
+ await expect(page.locator('main h1')).toHaveText('Spring Cleaning — Any Time of Year');
+ await expect(page.locator('.nr-clean-card')).toHaveCount(3);
+ const quoteLinks=page.locator('.nr-clean-card a.btn');
+ expect(await quoteLinks.evaluateAll(links=>links.map(a=>a.getAttribute('href')))).toEqual([
+  '/installation.html#labor-task-cleaning-light','/installation.html#labor-task-cleaning-basic','/installation.html#labor-task-cleaning-deep'
+ ]);
+ const badges=page.locator('.topline-cart .cart-count:visible,nav.nav .review-link .cart-count:visible');
+ expect(await badges.count()).toBeGreaterThan(0);
+ for(const badge of await badges.all()){
+  await expect(badge).toHaveText('12');
+  expect(await badge.evaluate(el=>{
+   const r=el.getBoundingClientRect(),p=el.closest('a').getBoundingClientRect();
+   return r.left>=p.left-1&&r.right<=p.right+1&&r.left>=-1&&r.right<=document.documentElement.clientWidth+1;
+  })).toBe(true);
+ }
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'cleaning horizontal overflow').toBe(true);
+ expect(errors).toEqual([]);
+});
