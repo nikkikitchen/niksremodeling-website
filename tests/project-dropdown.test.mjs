@@ -108,11 +108,17 @@ test('Room Additions opens four project types before site-specific quotes',async
 test('Year-round cleaning is discoverable under Projects and routes to quote-only packages',async()=>{
  const dom=await load();
  try{
-  for(const id of ['projects-menu','mobile-projects-menu'])assert.ok(dom.window.document.querySelector('#'+id+' a[href="/cleaning.html"]'));
+  for(const id of ['projects-menu','mobile-projects-menu']){
+   const cleaning=dom.window.document.querySelector('#'+id+' a[href="/cleaning.html"]');
+   assert.ok(cleaning);assert.equal(cleaning.textContent,'Cleaning');
+   assert.equal(cleaning.previousElementSibling.textContent,'Bedroom');
+   assert.equal(cleaning.nextElementSibling.textContent,'Closets & Storage');
+  }
   assert.ok(dom.window.document.querySelector('#projects a[href="/cleaning.html"]'));
  }finally{dom.window.close();}
  const page=new JSDOM(read('cleaning.html'));
  try{
+  assert.equal(page.window.document.querySelector('h1').textContent,'Cleaning');
   assert.deepEqual([...page.window.document.querySelectorAll('.nr-clean-card h2')].map(x=>x.textContent),['Light Touch Cleaning','Heavy Cleaning','Premium Cleaning']);
   const links=[...page.window.document.querySelectorAll('.nr-clean-card a')].map(x=>x.getAttribute('href'));
   assert.deepEqual(links,['/installation.html#labor-task-cleaning-light','/installation.html#labor-task-cleaning-basic','/installation.html#labor-task-cleaning-deep']);
