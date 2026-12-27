@@ -236,6 +236,11 @@ function buildProjectDropdowns(){
     cleaningLink.textContent='Cleaning';
     const closetsLink=menu.querySelector('a[href="/project.html?project=closets-storage"]');
     menu.insertBefore(cleaningLink,closetsLink);
+    const securityLink=document.createElement('a');
+    securityLink.className='project-service-link';
+    securityLink.href='/security.html';
+    securityLink.textContent='Security';
+    menu.insertBefore(securityLink,menu.querySelector('a[href="/project.html?project=themed-rooms"]'));
     menu.dataset.projectMenuReady='true';
   }
 }
