@@ -8,7 +8,7 @@ const output = new URL('../dist/', import.meta.url);
 const files = ['customer-flow.css','payment.html','payment.js','project-payment.html','project-package-photos.js','catalog.html','catalog-client.js','material-price-reference.json', 'material-price-reference.html', 'material-prices.js', 'reference-catalog.js', 'inventory-status.json', 'real-products.js', 'retail-catalog.js', 'bathroom-catalog.js', 'store-cards.js', 'store-catalog.js', 'store.js', 'store.css', 'bathroom-shop.js', 'lumber-shop.js', 'material-shop.js', 'supplies-shop.js', 'index.html', 'cleaning.html', '404.html', 'giveaway.html', '2026-christmas-giveaway.html', 'beyond-the-roof.html', 'about-niks.html', 'life-beyond-work.html', 'community-circle.html', 'marketing-comics.html', 'beyond-roof.css', 'product-search.html', 'product-search.js', 'shopping.html', 'contact.html', 'other.html', 'shop-installed.html', 'shop-installed.js', 'room-projects.js', 'shopping-flow.js', 'calculator-steps.js', 'project.html', 'materials.html', 'supplies.html', 'tools.html', 'products.html',
   'furniture.html', 'bathroom.html', 'appliances.html', 'cabinets.html', 'installation.html', 'terms.html', 'labor-price-review.html', 'labor-price-chart.html', 'room-labor.html',
   'calculators.html', 'project-cart.html', 'material-flooring.html', 'material-tile-stone.html', 'material-drywall.html', 'material-lumber.html', 'material-wood.html', 'material-trim-molding.html', 'material-paint-finishes.html', 'material-insulation.html', 'material-roofing.html', 'material-siding-exterior.html', 'material-doors-windows.html', 'material-concrete-masonry.html', 'styles.css', 'app.js', 'project-calculator-options.js', 'calculator-simple-flow.js', 'project-options.js',
-  '_headers', '.nojekyll', 'robots.txt', 'sitemap.xml'];
+  '_headers', '.nojekyll', 'robots.txt', 'sitemap.xml', 'security.txt'];
 // Only the business phone may be published. Reject the retired personal contact
 // in visible text, tel/sms links, or script-generated contact buttons.
 for(const file of files.filter(name=>/\.(?:html|js|json)$/.test(name))){
@@ -232,6 +232,12 @@ for (const file of files) {
   }
   hashes[file] = createHash('sha256').update(readFileSync(target)).digest('hex');
 }
+
+// RFC 9116 requires the well-known path. Keep a legacy root copy identical.
+mkdirSync(new URL('.well-known/', output), { recursive: true });
+const securityDisclosureFile=new URL('.well-known/security.txt',output);
+copyFileSync(new URL('security.txt',output),securityDisclosureFile);
+hashes['.well-known/security.txt']=createHash('sha256').update(readFileSync(securityDisclosureFile)).digest('hex');
 
 // Synchronize priced package line items with the same already-marked-up material
 // and supply reference catalogs used by the planning pages. Never add 35% twice.
