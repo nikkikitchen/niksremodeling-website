@@ -189,3 +189,32 @@ test('Cleaning page fits the viewport with real cart counts and retains its quot
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'cleaning horizontal overflow').toBe(true);
  expect(errors).toEqual([]);
 });
+
+test('Cleaning package prices and recurring estimator are accurate, responsive, and quote-only',async({page},info)=>{
+ await page.goto('/cleaning.html');
+ const cards=page.locator('.nr-clean-card');
+ expect(await cards.locator('h2').allTextContents()).toEqual(['Light Touch Cleaning','Heavy Cleaning','Premium Cleaning']);
+ expect(await cards.locator('.nr-clean-price').allTextContents()).toEqual(['Starting at$190','Starting at$300','Starting at$450']);
+ const view=page.viewportSize();
+ const bounds=await Promise.all((await cards.all()).map(card=>card.boundingBox()));
+ for(const b of bounds){expect(b.x).toBeGreaterThanOrEqual(0);expect(b.x+b.width).toBeLessThanOrEqual(view.width+1);}
+ if(view.width<=900){expect(bounds[1].y).toBeGreaterThanOrEqual(bounds[0].y+bounds[0].height-1);expect(bounds[2].y).toBeGreaterThanOrEqual(bounds[1].y+bounds[1].height-1);}
+ else{expect(Math.abs(bounds[1].y-bounds[0].y)).toBeLessThan(2);expect(bounds[1].x).toBeGreaterThan(bounds[0].x);}
+ const pkg=page.locator('#clean-plan-package'),freq=page.locator('#clean-plan-frequency'),price=page.locator('#clean-plan-price'),quote=page.locator('#clean-plan-quote');
+ for(const [key,bi,monthly] of [['light',150,165],['heavy',240,260],['premium',360,390]]){
+  await pkg.selectOption(key);
+  for(const [frequency,rate] of [['biweekly',bi],['monthly',monthly]]){
+   await freq.selectOption(frequency);
+   await expect(price).toHaveText('$'+rate);expect(rate).toBeGreaterThanOrEqual(150);
+   await expect(quote).toHaveAttribute('href','/installation.html#labor-task-cleaning-scheduled-'+key+'-'+frequency);
+   await expect(page.locator('.nr-clean-estimate')).toContainText('Heavy Clean from $300');
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  }
+ }
+ await quote.click();
+ await expect(page).toHaveURL(/installation\.html#labor-task-cleaning-scheduled-premium-monthly/);
+ const task=page.locator('#labor-task-cleaning-scheduled-premium-monthly');
+ await expect(task).toContainText('Scheduled Premium Cleaning — Monthly');
+ await expect(task).toContainText('from $390 each');
+ await expect(task.getByRole('button',{name:'Add for In-person Quote'})).toBeVisible();
+});
