@@ -129,3 +129,23 @@ test('Year-round cleaning is discoverable under Projects and routes to quote-onl
   }
  }finally{page.window.close();}
 });
+
+test('Security appears alphabetically and links to quote-only work',async()=>{
+ const dom=await load();
+ try{
+  for(const id of ['projects-menu','mobile-projects-menu']){
+   const security=dom.window.document.querySelector('#'+id+' a[href="/security.html"]');
+   assert.ok(security);assert.equal(security.textContent,'Security');
+   assert.equal(security.previousElementSibling.textContent,'Room Additions');
+   assert.equal(security.nextElementSibling.textContent,'Themed Rooms');
+  }
+  assert.ok(dom.window.document.querySelector('#projects a[href="/security.html"]'));
+ }finally{dom.window.close();}
+ const page=new JSDOM(read('security.html'));
+ try{
+  assert.equal(page.window.document.querySelector('h1').textContent,'Security');
+  assert.equal(page.window.document.querySelectorAll('.nr-security-card').length,4);
+  const source=read('installation.html');
+  for(const id of ['door-locks','window-locks','door-reinforcement','lighting'])assert.match(source,new RegExp('"id":"security-'+id+'","label":"[^"]+","price":null,"unit":"visit","status":"pending"'));
+ }finally{page.window.close();}
+});
