@@ -585,3 +585,8 @@ nav.nav .mobile-top-nav{display:none!important}
   overflow:visible!important;gap:4px!important;
  }
 }
+
+/* Keep header cart counts in normal flow. Their links are not positioned,
+ * so the old absolute badge offsets placed them outside the viewport. */
+.topline-cart>a{display:inline-flex;align-items:center;gap:4px}
+.topline-cart>a>.cart-count,nav.nav .review-link>.cart-count{position:static;flex:0 0 auto}
