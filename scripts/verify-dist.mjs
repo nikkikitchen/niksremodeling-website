@@ -30,4 +30,13 @@ for(const [file,hash] of Object.entries(release.files)){
 for(const required of ['app.js','styles.css','project-options.js','room-projects.js','index.html','project-calculator-options.js']){
  if(!release.files[required])throw Error('Missing release file: '+required);
 }
+
+const securityText=readFileSync(new URL('.well-known/security.txt',dist),'utf8');
+if(securityText!==readFileSync(new URL('security.txt',dist),'utf8'))throw Error('Security disclosure copies differ');
+if(!release.files['security.txt']||!release.files['.well-known/security.txt'])throw Error('Missing release hash for security disclosure');
+if(!/^Contact: mailto:niksremodeling@gmail\.com$/m.test(securityText)||!/^Expires: \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/m.test(securityText)||!securityText.includes('Canonical: https://niksremodeling.com/.well-known/security.txt'))throw Error('Invalid public security disclosure format');
+const headers=readFileSync(new URL('_headers',dist),'utf8');
+if(!/^  Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'$/m.test(headers)||!headers.includes('Content-Security-Policy-Report-Only:'))throw Error('Missing enforced and report-only CSP baseline');
+if(!headers.includes('/.well-known/security.txt\n  Content-Type: text/plain; charset=utf-8'))throw Error('Missing security.txt MIME type rule');
+
 console.log(`Published artifact verified: ${Object.keys(release.files).length} file hashes, ${references} references, all JavaScript syntax and HTML asset versions.`);
