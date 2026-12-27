@@ -167,6 +167,12 @@ test('Get a Quote and Beyond the Roof remain visible and separate on every scree
   }
   await expect(page).toHaveURL(/\/beyond-the-roof\.html$/);
   await expect(page.locator('main h1')).toHaveText('Beyond the Roof');
+  const teaser=page.locator('#ocoee-cam-teaser');
+  await expect(teaser.getByRole('heading',{name:'Coming Soon: OcoeeCam'})).toBeVisible();
+  await expect(teaser).toContainText('Camera sales and installation bookings are not available at this time.');
+  await expect(teaser.locator('a,button')).toHaveCount(0);
+  await expect(page.locator('.btr-grid .btr-card')).toHaveCount(4);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Beyond the Roof horizontal overflow').toBe(true);
  }
 });
 
