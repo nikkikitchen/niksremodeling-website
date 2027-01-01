@@ -119,7 +119,7 @@ test('Year-round cleaning is discoverable under Projects and routes to quote-onl
  const page=new JSDOM(read('cleaning.html'));
  try{
   assert.equal(page.window.document.querySelector('h1').textContent,'Cleaning');
-  assert.deepEqual([...page.window.document.querySelectorAll('.nr-clean-card h2')].map(x=>x.textContent),['Light Touch Cleaning','Heavy Cleaning','Premium Cleaning']);
+  assert.deepEqual([...page.window.document.querySelectorAll('.nr-clean-card h2')].map(x=>x.textContent),['Basic Cleaning','Standard Cleaning','Deluxe Cleaning']);
   const links=[...page.window.document.querySelectorAll('.nr-clean-card a')].map(x=>x.getAttribute('href'));
   assert.deepEqual(links,['/installation.html#labor-task-cleaning-light','/installation.html#labor-task-cleaning-basic','/installation.html#labor-task-cleaning-deep']);
   for(const id of ['cleaning-light','cleaning-basic','cleaning-deep',...['light','heavy','premium'].flatMap(tier=>['biweekly','monthly'].map(freq=>'cleaning-scheduled-'+tier+'-'+freq))]){
